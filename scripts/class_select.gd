@@ -12,3 +12,4 @@ func _ready() -> void:
 func _on_class_selected(class_id: String) -> void:
 	GameState.start_new_run(class_id)
 	print("Started run! Party: ", GameState.party)
+	get_tree().change_scene_to_file("res://scenes/map_screen.tscn")

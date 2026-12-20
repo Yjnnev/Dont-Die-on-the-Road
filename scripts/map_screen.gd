@@ -1,0 +1,60 @@
+extends Control
+
+@export var total_floors: int = 8
+@export var grid_columns: int = 5
+
+@onready var map_container: Control = $MapContainer
+
+const LABELS = {
+	MapGenerator.NodeType.BATTLE: "Battle",
+	MapGenerator.NodeType.ELITE: "Elite",
+	MapGenerator.NodeType.CAMPFIRE: "Camp",
+	MapGenerator.NodeType.SHOP: "Shop",
+	MapGenerator.NodeType.MYSTERY: "?",
+	MapGenerator.NodeType.RECRUIT: "Recruit",
+	MapGenerator.NodeType.BOSS: "BOSS",
+}
+
+func _ready() -> void:
+	if GameState.map_data.is_empty():
+		GameState.map_data = MapGenerator.generate_map(total_floors, grid_columns)
+	_draw_map()
+
+
+func _draw_map() -> void:
+	var x_spacing := 160.0
+	var y_spacing := 68.0
+	var start_x := 220.0
+	var start_y := 560.0
+
+	# draw connecting lines first so buttons sit on top
+	for f in range(GameState.map_data.size() - 1):
+		for c in range(GameState.map_data[f].size()):
+			var node = GameState.map_data[f][c]
+			if node == null:
+				continue
+			var from_pos := Vector2(start_x + c * x_spacing, start_y - f * y_spacing)
+			for next_c in node["next"]:
+				var to_pos := Vector2(start_x + next_c * x_spacing, start_y - (f + 1) * y_spacing)
+				var line := Line2D.new()
+				line.add_point(from_pos + Vector2(36, 16))
+				line.add_point(to_pos + Vector2(36, 16))
+				line.width = 2.0
+				line.default_color = Color(0.7, 0.7, 0.7, 0.6)
+				map_container.add_child(line)
+
+	# draw clickable node buttons
+	for f in range(GameState.map_data.size()):
+		for c in range(GameState.map_data[f].size()):
+			var node = GameState.map_data[f][c]
+			if node == null:
+				continue
+			var btn := Button.new()
+			btn.text = LABELS[node["type"]]
+			btn.position = Vector2(start_x + c * x_spacing, start_y - f * y_spacing)
+			btn.custom_minimum_size = Vector2(72, 32)
+			btn.pressed.connect(_on_node_clicked.bind(node))
+			map_container.add_child(btn)
+
+func _on_node_clicked(node: Dictionary) -> void:
+	print("Clicked floor ", node["floor"], " type: ", LABELS[node["type"]])
