@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://g0n0v0sb3w4d"]
+
+[ext_resource type="Script" uid="uid://cvjoy06gmkwoi" path="res://scripts/class_select.gd" id="1_ur81s"]
+
+[node name="ClassSelect" type="Control" unique_id=246011478]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ur81s")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1382995086]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1599622811]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=18944447]
+layout_mode = 2
+text = "Choose your starter
+"
+
+[node name="KnightButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1447087704]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Knight"
+
+[node name="MageButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=35832877]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mage"
+
+[node name="RogueButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=177454730]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Rogue"
