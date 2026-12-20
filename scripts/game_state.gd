@@ -9,10 +9,14 @@ var party: Array = []
 
 var map_data: Array = []
 
+# Tracks where the player currently is
+var current_node: Dictionary = {} # Empty at the start of a run
+
 func start_new_run(class_id: String) -> void:
 	selected_class = class_id
 	gold = 50
 	current_floor = 0
+	current_node.clear()
+	map_data.clear()
 	party.clear()
-	
 	party.append(CharacterData.create_character(class_id))

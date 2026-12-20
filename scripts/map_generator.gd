@@ -12,7 +12,7 @@ static func generate_map(total_floors: int = 8, grid_columns: int = 5) -> Array:
 			row.append(null)
 		grid.append(row)
 
-	# 1. Pick exactly 3 distinct starting columns on floor 0
+	# 1. choose exactly 3 distinct starting columns on floor 0
 	var all_cols: Array[int] = []
 	for c in range(grid_columns):
 		all_cols.append(c)
@@ -21,7 +21,7 @@ static func generate_map(total_floors: int = 8, grid_columns: int = 5) -> Array:
 
 	var visited_cols: Dictionary = {}
 
-	# 2. Carve the 3 starting paths up to the top floor
+	# 2. draw the 3 starting paths up to the top floor
 	for start_col in start_cols:
 		var col: int = start_col
 		for f in range(total_floors):
@@ -39,7 +39,7 @@ static func generate_map(total_floors: int = 8, grid_columns: int = 5) -> Array:
 					grid[f][col]["next"].append(next_col)
 				col = next_col
 
-		# 3. Guarantee every column has at least 1 node AND connect it downward so it's reachable
+	# 3. Guarantee every column has at least 1 node AND connect it downward so its reachable
 	for c in range(grid_columns):
 		if not visited_cols.has(c):
 			var col: int = c
@@ -73,8 +73,35 @@ static func generate_map(total_floors: int = 8, grid_columns: int = 5) -> Array:
 			if best_prev_col != -1 and not grid[prev_floor][best_prev_col]["next"].has(c):
 				grid[prev_floor][best_prev_col]["next"].append(c)
 
+	# enforce min 2, max 3 Recruit nodes across the ENTIRE map (skip row 0 and last row before Boss)
+	var min_recruits: int = 2
+	var max_recruits: int = 3
+	var middle_nodes: Array = []
+	var recruits: Array = []
 
-	# 4. Connect all top-floor nodes to the Boss node
+	for f in range(1, total_floors - 1):
+		for c in range(grid_columns):
+			var node = grid[f][c]
+			if node != null:
+				middle_nodes.append(node)
+				if node["type"] == NodeType.RECRUIT:
+					recruits.append(node)
+
+	# Cap at max 3 total across the whole map
+	recruits.shuffle()
+	while recruits.size() > max_recruits:
+		var extra = recruits.pop_back()
+		extra["type"] = NodeType.BATTLE
+
+	# Boost up to min 2 total across the whole map
+	var others: Array = middle_nodes.filter(func(n): return n["type"] != NodeType.RECRUIT)
+	others.shuffle()
+	while recruits.size() < min_recruits and not others.is_empty():
+		var converted = others.pop_back()
+		converted["type"] = NodeType.RECRUIT
+		recruits.append(converted)
+
+	# 4. Connect all top floor nodes to the Boss node
 	var boss_node := {
 		"floor": total_floors,
 		"col": grid_columns / 2,
@@ -116,7 +143,7 @@ static func _pick_node_type(floor_idx: int, total_floors: int) -> NodeType:
 	var roll := randf()
 	if roll < 0.45: return NodeType.BATTLE
 	if roll < 0.60: return NodeType.ELITE
-	if roll < 0.75: return NodeType.MYSTERY
-	if roll < 0.85: return NodeType.CAMPFIRE
-	if roll < 0.95: return NodeType.SHOP
+	if roll < 0.72: return NodeType.MYSTERY
+	if roll < 0.84: return NodeType.CAMPFIRE
+	if roll < 0.94: return NodeType.SHOP
 	return NodeType.RECRUIT

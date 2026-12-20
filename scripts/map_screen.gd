@@ -55,6 +55,26 @@ func _draw_map() -> void:
 			btn.custom_minimum_size = Vector2(72, 32)
 			btn.pressed.connect(_on_node_clicked.bind(node))
 			map_container.add_child(btn)
+			
+			var is_available: bool = false
+			if GameState.current_node.is_empty():
+				# Start of run: only floor 0 nodes are clickable
+				is_available = (node["floor"] == 0)
+			else:
+				# Otherwise: only nodes connected from your current node
+				is_available = (
+					node["floor"] == GameState.current_node["floor"] + 1
+					and GameState.current_node["next"].has(node["col"])
+				)
+
+			btn.disabled = not is_available
 
 func _on_node_clicked(node: Dictionary) -> void:
-	print("Clicked floor ", node["floor"], " type: ", LABELS[node["type"]])
+	GameState.current_node = node
+	GameState.current_floor = node["floor"]
+	print("Moved to floor ", node["floor"], " col ", node["col"], " (", LABELS[node["type"]], ")")
+
+	# Clear and redraw for now so you can test walking up the map
+	for child in map_container.get_children():
+		child.queue_free()
+	_draw_map()
