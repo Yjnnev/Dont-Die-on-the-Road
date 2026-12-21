@@ -24,7 +24,6 @@ layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CenterContainer" unique_id=2049806707]
 layout_mode = 2
-theme_override_constants/separation = 24
 alignment = 1
 
 [node name="Label" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=2138547717]
@@ -32,20 +31,24 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Dont Die on the Road!"
 
-[node name="PlayButton" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=2146105834]
+[node name="ButtonContainer" type="VBoxContainer" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=358661797]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PlayButton" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer/ButtonContainer" unique_id=2146105834]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 48)
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 text = "Play"
 
-[node name="ContinueButton" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=800259824]
+[node name="ContinueButton" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer/ButtonContainer" unique_id=800259824]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 48)
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 text = "Continue"
 
-[node name="QuitButton" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=1432825393]
+[node name="QuitButton" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer/ButtonContainer" unique_id=1432825393]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 48)
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 text = "Quit"
