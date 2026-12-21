@@ -22,6 +22,12 @@ grow_vertical = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=624512921]
 layout_mode = 2
 
+[node name="SaveBackButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=772151096]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Save and Quit"
+
 [node name="Arena" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1327339083]
 layout_mode = 2
 size_flags_vertical = 3

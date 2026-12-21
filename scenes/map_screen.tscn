@@ -11,7 +11,34 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_pbrhm")
 
-[node name="MapContainer" type="Control" parent="." unique_id=1322196160]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=290337423]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=417410220]
+layout_mode = 2
+
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=161405941]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="SaveBackButton" type="Button" parent="MarginContainer/VBoxContainer/TopBar" unique_id=1692989899]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "Save and Quit"
+
+[node name="StageLabel" type="Label" parent="MarginContainer/VBoxContainer/TopBar" unique_id=747882682]
+unique_name_in_owner = true
+layout_mode = 2
+text = "[Stage - Level]"
+horizontal_alignment = 1
+
+[node name="MapContainer" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1322196160]
+unique_name_in_owner = true
+layout_mode = 2

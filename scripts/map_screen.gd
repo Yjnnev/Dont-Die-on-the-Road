@@ -1,79 +1,102 @@
 extends Control
 
-@export var total_floors: int = 8
-@export var grid_columns: int = 5
+@onready var map_container: Control = %MapContainer
+@onready var save_back_btn: Button = %SaveBackButton
+@onready var stage_label: Label = %StageLabel
 
-@onready var map_container: Control = $MapContainer
-
-const LABELS = {
+const LABELS := {
 	MapGenerator.NodeType.BATTLE: "Battle",
 	MapGenerator.NodeType.ELITE: "Elite",
-	MapGenerator.NodeType.CAMPFIRE: "Camp",
+	MapGenerator.NodeType.CAMPFIRE: "Campfire",
 	MapGenerator.NodeType.SHOP: "Shop",
-	MapGenerator.NodeType.MYSTERY: "?",
 	MapGenerator.NodeType.RECRUIT: "Recruit",
+	MapGenerator.NodeType.MYSTERY: "?",
 	MapGenerator.NodeType.BOSS: "BOSS",
 }
 
+const NODE_SIZE := Vector2(90, 40)
+const COL_SPACING := 130.0
+const FLOOR_SPACING := 64.0
+const OFFSET_X := 180.0
+const OFFSET_Y := 16.0
+
 func _ready() -> void:
+	save_back_btn.pressed.connect(_on_save_back_pressed)
+
 	if GameState.map_data.is_empty():
-		GameState.map_data = MapGenerator.generate_map(total_floors, grid_columns)
+		var generator := MapGenerator.new()
+		GameState.map_data = generator.generate_map()
+
+	stage_label.text = "[%d - %d]" % [GameState.current_stage, GameState.current_floor + 1]
 	_draw_map()
 
+func _get_node_pos(floor_idx: int, col_idx: int, total_floors: int) -> Vector2:
+	return Vector2(
+		OFFSET_X + col_idx * COL_SPACING,
+		OFFSET_Y + (total_floors - 1 - floor_idx) * FLOOR_SPACING
+	)
 
 func _draw_map() -> void:
-	var x_spacing := 160.0
-	var y_spacing := 68.0
-	var start_x := 220.0
-	var start_y := 560.0
+	for child in map_container.get_children():
+		child.queue_free()
 
-	# draw connecting lines first so buttons sit on top
-	for f in range(GameState.map_data.size() - 1):
-		for c in range(GameState.map_data[f].size()):
-			var node = GameState.map_data[f][c]
+	var total_floors: int = GameState.map_data.size()
+
+	# 1. Draw lines behind buttons
+	for f in range(total_floors - 1):
+		var row: Array = GameState.map_data[f]
+		for c in range(row.size()):
+			var node = row[c]
 			if node == null:
 				continue
-			var from_pos := Vector2(start_x + c * x_spacing, start_y - f * y_spacing)
-			for next_c in node["next"]:
-				var to_pos := Vector2(start_x + next_c * x_spacing, start_y - (f + 1) * y_spacing)
+			var start_pos := _get_node_pos(f, c, total_floors) + NODE_SIZE * 0.5
+			for next_col in node.get("next", []):
+				var next_idx: int = int(next_col)
+				var next_node = GameState.map_data[f + 1][next_idx]
+				if next_node == null:
+					continue
+				var end_pos := _get_node_pos(f + 1, next_idx, total_floors) + NODE_SIZE * 0.5
 				var line := Line2D.new()
-				line.add_point(from_pos + Vector2(36, 16))
-				line.add_point(to_pos + Vector2(36, 16))
-				line.width = 2.0
-				line.default_color = Color(0.7, 0.7, 0.7, 0.6)
+				line.add_point(start_pos)
+				line.add_point(end_pos)
+				line.width = 2.5
+				line.default_color = Color(0.75, 0.75, 0.75, 0.6)
+				line.z_index = -1
 				map_container.add_child(line)
 
-	# draw clickable node buttons
-	for f in range(GameState.map_data.size()):
-		for c in range(GameState.map_data[f].size()):
-			var node = GameState.map_data[f][c]
+	# 2. Draw node buttons on top
+	for f in range(total_floors):
+		var row: Array = GameState.map_data[f]
+		for c in range(row.size()):
+			var node = row[c]
 			if node == null:
 				continue
+
+			var node_type: int = int(node["type"])
 			var btn := Button.new()
-			btn.text = LABELS[node["type"]]
-			btn.position = Vector2(start_x + c * x_spacing, start_y - f * y_spacing)
-			btn.custom_minimum_size = Vector2(72, 32)
+			btn.text = LABELS.get(node_type, "?")
+			btn.custom_minimum_size = NODE_SIZE
+			btn.position = _get_node_pos(f, c, total_floors)
+			btn.disabled = not _is_node_clickable(node)
 			btn.pressed.connect(_on_node_clicked.bind(node))
 			map_container.add_child(btn)
-			
-			var is_available: bool = false
-			if GameState.current_node.is_empty():
-				# Start of run: only floor 0 nodes are clickable
-				is_available = (node["floor"] == 0)
-			else:
-				# Otherwise: only nodes connected from your current node
-				is_available = (
-					node["floor"] == GameState.current_node["floor"] + 1
-					and GameState.current_node["next"].has(node["col"])
-				)
 
-			btn.disabled = not is_available
+func _is_node_clickable(node: Dictionary) -> bool:
+	if GameState.current_node.is_empty():
+		return int(node["floor"]) == 0
+	var next_list: Array = []
+	for col in GameState.current_node.get("next", []):
+		next_list.append(int(col))
+	return (
+		int(node["floor"]) == int(GameState.current_node["floor"]) + 1
+		and int(node["col"]) in next_list
+	)
 
 func _on_node_clicked(node: Dictionary) -> void:
 	GameState.current_node = node
-	GameState.current_floor = node["floor"]
+	GameState.current_floor = int(node["floor"])
 
-	match node["type"]:
+	match int(node["type"]):
 		MapGenerator.NodeType.BATTLE, MapGenerator.NodeType.ELITE, MapGenerator.NodeType.BOSS:
 			get_tree().change_scene_to_file("res://scenes/battle_screen.tscn")
 		MapGenerator.NodeType.RECRUIT:
@@ -85,7 +108,9 @@ func _on_node_clicked(node: Dictionary) -> void:
 		MapGenerator.NodeType.MYSTERY:
 			get_tree().change_scene_to_file("res://scenes/mystery_screen.tscn")
 		_:
-			print("Moved to floor ", node["floor"], " col ", node["col"], " (", LABELS[node["type"]], ")")
-			for child in map_container.get_children():
-				child.queue_free()
+			stage_label.text = "[%d - %d]" % [GameState.current_stage, GameState.current_floor + 1]
 			_draw_map()
+
+func _on_save_back_pressed() -> void:
+	GameState.save_run("res://scenes/map_screen.tscn")
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
