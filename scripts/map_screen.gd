@@ -78,6 +78,10 @@ func _on_node_clicked(node: Dictionary) -> void:
 			get_tree().change_scene_to_file("res://scenes/battle_screen.tscn")
 		MapGenerator.NodeType.RECRUIT:
 			get_tree().change_scene_to_file("res://scenes/recruit_screen.tscn")
+		MapGenerator.NodeType.CAMPFIRE:
+			get_tree().change_scene_to_file("res://scenes/campfire_screen.tscn")
+		MapGenerator.NodeType.SHOP:
+			get_tree().change_scene_to_file("res://scenes/shop_screen.tscn")
 		_:
 			print("Moved to floor ", node["floor"], " col ", node["col"], " (", LABELS[node["type"]], ")")
 			for child in map_container.get_children():

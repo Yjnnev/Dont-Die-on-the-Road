@@ -101,10 +101,10 @@ static func generate_map(total_floors: int = 8, grid_columns: int = 5) -> Array:
 		converted["type"] = NodeType.RECRUIT
 		recruits.append(converted)
 
-	# 4. Connect all top floor nodes to the Boss node
+	# 4. Connect all top-floor nodes to the Boss node
 	var boss_node := {
 		"floor": total_floors,
-		"col": grid_columns / 2,
+		"col": int(grid_columns / 2.0),
 		"type": NodeType.BOSS,
 		"next": []
 	}
@@ -114,10 +114,14 @@ static func generate_map(total_floors: int = 8, grid_columns: int = 5) -> Array:
 
 	var boss_row: Array = []
 	for c in range(grid_columns):
-		boss_row.append(boss_node if c == boss_node["col"] else null)
+		if c == boss_node["col"]:
+			boss_row.append(boss_node)
+		else:
+			boss_row.append(null)
 	grid.append(boss_row)
 
 	return grid
+
 
 static func _pick_non_crossing_col(grid: Array, floor_idx: int, col: int, grid_columns: int) -> int:
 	var candidates: Array[int] = []

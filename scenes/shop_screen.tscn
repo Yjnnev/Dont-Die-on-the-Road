@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bqyw4jrgsweab"]
+
+[ext_resource type="Script" uid="uid://dr1kfrggnxci8" path="res://scripts/shop_screen.gd" id="1_ca2qj"]
+
+[node name="ShopScreen" type="Control" unique_id=1723442675]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ca2qj")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1130153384]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer" unique_id=1317948187]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CenterContainer" unique_id=1060179487]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=494853462]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Merchant"
+horizontal_alignment = 1
+
+[node name="GoldLabel" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=615042471]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ItemsContainer" type="HBoxContainer" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=980962135]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Item1" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/ItemsContainer" unique_id=647451309]
+layout_mode = 2
+text = "Item"
+
+[node name="Item2" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/ItemsContainer" unique_id=166334610]
+layout_mode = 2
+text = "Item"
+
+[node name="Item3" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/ItemsContainer" unique_id=479631710]
+layout_mode = 2
+text = "Item"
+
+[node name="Item4" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/ItemsContainer" unique_id=770500250]
+layout_mode = 2
+text = "Item"
+
+[node name="Item5" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/ItemsContainer" unique_id=1684783782]
+layout_mode = 2
+text = "Item"
+
+[node name="LeaveButton" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=590288329]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Leave Shop"
