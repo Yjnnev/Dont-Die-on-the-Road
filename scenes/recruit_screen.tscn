@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bdqncvg2gkafi"]
+
+[ext_resource type="Script" uid="uid://b4d21b04h1uuw" path="res://scripts/recruit_screen.gd" id="1_tk8mh"]
+
+[node name="RecruitScreen" type="Control" unique_id=382927310]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tk8mh")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1594543820]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer" unique_id=1421203606]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CenterContainer" unique_id=1150718990]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=1018841923]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Recruit a Unit"
+horizontal_alignment = 1
+
+[node name="ChoicesContainer" type="HBoxContainer" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=333095022]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Choice1" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/ChoicesContainer" unique_id=1830733498]
+layout_mode = 2
+text = "Unit 1"
+
+[node name="Choice2" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/ChoicesContainer" unique_id=190483433]
+layout_mode = 2
+text = "Unit 2"
+
+[node name="Choice3" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/ChoicesContainer" unique_id=2002871382]
+layout_mode = 2
+text = "Unit 3"
+
+[node name="SkipButton" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=1192019225]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Skip & Return to Map"
