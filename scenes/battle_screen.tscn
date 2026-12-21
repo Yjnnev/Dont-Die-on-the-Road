@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://7inuivc52h2h"]
+
+[ext_resource type="Script" uid="uid://w8poyk6eqh12" path="res://scripts/battle_screen.gd" id="1_441kk"]
+
+[node name="BattleScreen" type="Control" unique_id=773714412]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_441kk")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=374862731]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=624512921]
+layout_mode = 2
+
+[node name="Arena" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1327339083]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 160
+alignment = 1
+
+[node name="PlayerSide" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Arena" unique_id=1348778289]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="Dummy1" type="Label" parent="MarginContainer/VBoxContainer/Arena/PlayerSide" unique_id=1501875231]
+layout_mode = 2
+text = "Dummy 1"
+
+[node name="Dummy2" type="Label" parent="MarginContainer/VBoxContainer/Arena/PlayerSide" unique_id=1452691831]
+layout_mode = 2
+text = "Dummy 2"
+
+[node name="Dummy3" type="Label" parent="MarginContainer/VBoxContainer/Arena/PlayerSide" unique_id=2101547053]
+layout_mode = 2
+text = "Dummy 3"
+
+[node name="EnemySide" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Arena" unique_id=59088354]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="Enemy1" type="Label" parent="MarginContainer/VBoxContainer/Arena/EnemySide" unique_id=1055492940]
+layout_mode = 2
+text = "Enemy 1"
+
+[node name="Enemy2" type="Label" parent="MarginContainer/VBoxContainer/Arena/EnemySide" unique_id=1021878503]
+layout_mode = 2
+text = "Enemy 2"
+
+[node name="Enemy3" type="Label" parent="MarginContainer/VBoxContainer/Arena/EnemySide" unique_id=1979593996]
+layout_mode = 2
+text = "Enemy 3"
+
+[node name="BattleLog" type="Label" parent="MarginContainer/VBoxContainer" unique_id=365707756]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Battle Start!"
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1166684595]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="AttackButton" type="Button" parent="MarginContainer/VBoxContainer/Actions" unique_id=1199391457]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Attack"
+
+[node name="EndRunButton" type="Button" parent="MarginContainer/VBoxContainer/Actions" unique_id=1488069436]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back to Map"

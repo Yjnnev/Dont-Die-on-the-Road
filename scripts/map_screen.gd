@@ -72,9 +72,12 @@ func _draw_map() -> void:
 func _on_node_clicked(node: Dictionary) -> void:
 	GameState.current_node = node
 	GameState.current_floor = node["floor"]
-	print("Moved to floor ", node["floor"], " col ", node["col"], " (", LABELS[node["type"]], ")")
 
-	# Clear and redraw for now so you can test walking up the map
-	for child in map_container.get_children():
-		child.queue_free()
-	_draw_map()
+	match node["type"]:
+		MapGenerator.NodeType.BATTLE, MapGenerator.NodeType.ELITE, MapGenerator.NodeType.BOSS:
+			get_tree().change_scene_to_file("res://scenes/battle_screen.tscn")
+		_:
+			print("Moved to floor ", node["floor"], " col ", node["col"], " (", LABELS[node["type"]], ")")
+			for child in map_container.get_children():
+				child.queue_free()
+			_draw_map()
