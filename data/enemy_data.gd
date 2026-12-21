@@ -45,17 +45,19 @@ const TEMPLATES := {
 
 static func create_enemy(enemy_id: String) -> Dictionary:
 	var t: Dictionary = TEMPLATES[enemy_id]
+	var scale: float = GameState.get_enemy_scale()
 	return {
 		"id": enemy_id,
 		"name": t["name"],
-		"max_hp": t["max_hp"],
-		"hp": t["max_hp"],
-		"atk": t["atk"],
-		"def": t["def"],
-		"spd": t["spd"],
-		"gold": t["gold"],
+		"max_hp": int(round(t["max_hp"] * scale)),
+		"hp": int(round(t["max_hp"] * scale)),
+		"atk": int(round(t["atk"] * scale)),
+		"def": int(round(t["def"] * scale)),
+		"spd": t["spd"], # keep speed flat so the order of the turns would feels consistent
+		"gold": int(round(t["gold"] * scale)),
 		"is_player": false
 	}
+
 
 static func generate_encounter(node_type: MapGenerator.NodeType) -> Array:
 	var enemies: Array = []

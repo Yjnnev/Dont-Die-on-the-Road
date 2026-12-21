@@ -9,6 +9,7 @@ extends Control
 var enemies: Array = []
 var selected_attacker: Dictionary = {}
 var is_defeat: bool = false
+var is_run_complete: bool = false
 
 func _ready() -> void:
 	var node_type: MapGenerator.NodeType = GameState.current_node.get("type", MapGenerator.NodeType.BATTLE)
@@ -26,8 +27,11 @@ func _ready() -> void:
 	_refresh_ui()
 
 func _refresh_ui() -> void:
-	for c in player_side.get_children(): c.queue_free()
-	for c in enemy_side.get_children(): c.queue_free()
+	# Clear any editor dummy placeholders first
+	for c in player_side.get_children():
+		c.queue_free()
+	for c in enemy_side.get_children():
+		c.queue_free()
 
 	for member in GameState.party:
 		var btn := Button.new()
@@ -94,9 +98,26 @@ func _on_victory() -> void:
 	for e in enemies:
 		total_gold += e["gold"]
 	GameState.gold += total_gold
-	battle_log.text = "Victory! Earned %d gold (Total: %d)." % [total_gold, GameState.gold]
+
+	var is_boss: bool = GameState.current_node.get("type") == MapGenerator.NodeType.BOSS
+	if is_boss:
+		var has_next_stage: bool = GameState.advance_stage()
+		if has_next_stage:
+			battle_log.text = "Boss defeated! Stage %d/%d unlocked! Earned %d gold." % [
+				GameState.current_stage, GameState.max_stages, total_gold
+			]
+			back_btn.text = "Next Stage"
+			is_run_complete = false
+		else:
+			battle_log.text = "VICTORY! You survived all %d stages of Don't Die on the Road!" % GameState.max_stages
+			back_btn.text = "Return to Menu"
+			is_run_complete = true
+	else:
+		battle_log.text = "Victory! Earned %d gold (Total: %d)." % [total_gold, GameState.gold]
+		back_btn.text = "Back to Map"
+		is_run_complete = false
+
 	attack_btn.visible = false
-	back_btn.text = "Back to Map"
 	back_btn.visible = true
 	is_defeat = false
 	_refresh_ui()
@@ -107,6 +128,7 @@ func _on_defeat() -> void:
 	back_btn.text = "Return to Menu"
 	back_btn.visible = true
 	is_defeat = true
+	is_run_complete = false
 	_refresh_ui()
 
 func _get_first_alive(unit_list: Array):
@@ -116,7 +138,7 @@ func _get_first_alive(unit_list: Array):
 	return null
 
 func _on_back_pressed() -> void:
-	if is_defeat:
-		get_tree().change_scene_to_file("res://scenes/class_select.tscn")
+	if is_defeat or is_run_complete:
+		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 	else:
 		get_tree().change_scene_to_file("res://scenes/map_screen.tscn")

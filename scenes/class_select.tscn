@@ -27,17 +27,47 @@ layout_mode = 2
 text = "Choose your starter
 "
 
-[node name="KnightButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1447087704]
+[node name="ClassContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=2123648849]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="KnightButton" type="Button" parent="CenterContainer/VBoxContainer/ClassContainer" unique_id=1447087704]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Knight"
 
-[node name="MageButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=35832877]
+[node name="MageButton" type="Button" parent="CenterContainer/VBoxContainer/ClassContainer" unique_id=35832877]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Mage"
 
-[node name="RogueButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=177454730]
+[node name="RogueButton" type="Button" parent="CenterContainer/VBoxContainer/ClassContainer" unique_id=177454730]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Rogue"
+
+[node name="DifficultyContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=964148294]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="EasyButton" type="Button" parent="CenterContainer/VBoxContainer/DifficultyContainer" unique_id=2034696871]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Easy"
+
+[node name="MediumButton" type="Button" parent="CenterContainer/VBoxContainer/DifficultyContainer" unique_id=2021196412]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Medium"
+
+[node name="HardButton" type="Button" parent="CenterContainer/VBoxContainer/DifficultyContainer" unique_id=1227459828]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Hard"
+
+[node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=684283749]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Start"
