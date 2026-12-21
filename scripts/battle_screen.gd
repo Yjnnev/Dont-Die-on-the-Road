@@ -7,14 +7,21 @@ extends Control
 @onready var back_btn: Button = %EndRunButton
 
 var enemies: Array = []
+var selected_attacker: Dictionary = {}
+var is_defeat: bool = false
 
 func _ready() -> void:
 	var node_type: MapGenerator.NodeType = GameState.current_node.get("type", MapGenerator.NodeType.BATTLE)
 	enemies = EnemyData.generate_encounter(node_type)
 
 	attack_btn.pressed.connect(_on_attack_pressed)
-	back_btn.pressed.connect(_on_back_to_map)
+	back_btn.pressed.connect(_on_back_pressed)
 	back_btn.visible = false
+
+	# Auto-select your first living hero for convenience
+	var first_hero = _get_first_alive(GameState.party)
+	if first_hero != null:
+		selected_attacker = first_hero
 
 	_refresh_ui()
 
@@ -23,22 +30,40 @@ func _refresh_ui() -> void:
 	for c in enemy_side.get_children(): c.queue_free()
 
 	for member in GameState.party:
-		var lbl := Label.new()
-		lbl.text = "%s  HP: %d/%d" % [member["name"], member["hp"], member["max_hp"]]
-		player_side.add_child(lbl)
+		var btn := Button.new()
+		var is_sel: bool = (member == selected_attacker)
+		var label_text: String = "%s  HP: %d/%d" % [member["name"], member["hp"], member["max_hp"]]
+		btn.text = ("> " + label_text + " <") if is_sel else label_text
+		btn.disabled = (member["hp"] <= 0)
+		btn.pressed.connect(_on_player_unit_clicked.bind(member))
+		player_side.add_child(btn)
 
 	for enemy in enemies:
-		var lbl := Label.new()
-		lbl.text = "%s  HP: %d/%d" % [enemy["name"], enemy["hp"], enemy["max_hp"]]
-		enemy_side.add_child(lbl)
+		var btn := Button.new()
+		btn.text = "%s  HP: %d/%d" % [enemy["name"], enemy["hp"], enemy["max_hp"]]
+		btn.disabled = (enemy["hp"] <= 0 or selected_attacker.is_empty())
+		btn.pressed.connect(_on_enemy_unit_clicked.bind(enemy))
+		enemy_side.add_child(btn)
+
+func _on_player_unit_clicked(member: Dictionary) -> void:
+	selected_attacker = member
+	battle_log.text = "%s is ready! Click an enemy to attack." % member["name"]
+	_refresh_ui()
+
+func _on_enemy_unit_clicked(target: Dictionary) -> void:
+	if selected_attacker.is_empty() or selected_attacker["hp"] <= 0:
+		return
+	_execute_turn(selected_attacker, target)
 
 func _on_attack_pressed() -> void:
-	var attacker = _get_first_alive(GameState.party)
+	var attacker = selected_attacker if not selected_attacker.is_empty() and selected_attacker["hp"] > 0 else _get_first_alive(GameState.party)
 	var target = _get_first_alive(enemies)
 	if attacker == null or target == null:
 		return
+	_execute_turn(attacker, target)
 
-	# Player attacks
+func _execute_turn(attacker: Dictionary, target: Dictionary) -> void:
+	# Player attacks chosen target
 	var dmg: int = maxi(1, attacker["atk"] - target["def"])
 	target["hp"] = maxi(0, target["hp"] - dmg)
 	battle_log.text = "%s hits %s for %d!" % [attacker["name"], target["name"], dmg]
@@ -47,7 +72,7 @@ func _on_attack_pressed() -> void:
 		_on_victory()
 		return
 
-	# Enemies strike back
+	# Enemy strikes back
 	var enemy_attacker = _get_first_alive(enemies)
 	var player_target = _get_first_alive(GameState.party)
 	var e_dmg: int = maxi(1, enemy_attacker["atk"] - player_target["def"])
@@ -55,8 +80,12 @@ func _on_attack_pressed() -> void:
 	battle_log.text += "\n%s hits %s for %d!" % [enemy_attacker["name"], player_target["name"], e_dmg]
 
 	if _get_first_alive(GameState.party) == null:
-		battle_log.text = "Defeat! Your party fell."
-		attack_btn.disabled = true
+		_on_defeat()
+		return
+
+	# If selected hero got knocked out, auto-switch to the next alive hero
+	if selected_attacker["hp"] <= 0:
+		selected_attacker = _get_first_alive(GameState.party)
 
 	_refresh_ui()
 
@@ -67,7 +96,17 @@ func _on_victory() -> void:
 	GameState.gold += total_gold
 	battle_log.text = "Victory! Earned %d gold (Total: %d)." % [total_gold, GameState.gold]
 	attack_btn.visible = false
+	back_btn.text = "Back to Map"
 	back_btn.visible = true
+	is_defeat = false
+	_refresh_ui()
+
+func _on_defeat() -> void:
+	battle_log.text = "Defeat! Your party fell."
+	attack_btn.visible = false
+	back_btn.text = "Return to Menu"
+	back_btn.visible = true
+	is_defeat = true
 	_refresh_ui()
 
 func _get_first_alive(unit_list: Array):
@@ -76,5 +115,8 @@ func _get_first_alive(unit_list: Array):
 			return u
 	return null
 
-func _on_back_to_map() -> void:
-	get_tree().change_scene_to_file("res://scenes/map_screen.tscn")
+func _on_back_pressed() -> void:
+	if is_defeat:
+		get_tree().change_scene_to_file("res://scenes/class_select.tscn")
+	else:
+		get_tree().change_scene_to_file("res://scenes/map_screen.tscn")
