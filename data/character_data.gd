@@ -8,7 +8,8 @@ const STARTER_CLASSES = {
 		"atk": 18,
 		"def": 14,
 		"spd": 8,
-		"skills": ["Slash", "Shield Bash"]
+		"skills": ["Slash", "Shield Bash"],
+		"sprite": "res://assets/units/knight.png"
 	},
 	"mage": {
 		"name": "Mage",
@@ -17,7 +18,8 @@ const STARTER_CLASSES = {
 		"atk": 26,
 		"def": 6,
 		"spd": 12,
-		"skills": ["Firebolt", "Heal"]
+		"skills": ["Firebolt", "Heal"],
+		"sprite": ""
 	},
 	"rogue": {
 		"name": "Rogue",
@@ -26,7 +28,8 @@ const STARTER_CLASSES = {
 		"atk": 22,
 		"def": 8,
 		"spd": 18,
-		"skills": ["Backstab", "Quick Step"]
+		"skills": ["Backstab", "Quick Step"],
+		"sprite": ""
 	}
 }
 

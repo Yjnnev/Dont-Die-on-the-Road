@@ -34,20 +34,76 @@ func _refresh_ui() -> void:
 		c.queue_free()
 
 	for member in GameState.party:
-		var btn := Button.new()
 		var is_sel: bool = (member == selected_attacker)
-		var label_text: String = "%s  HP: %d/%d" % [member["name"], member["hp"], member["max_hp"]]
-		btn.text = ("> " + label_text + " <") if is_sel else label_text
-		btn.disabled = (member["hp"] <= 0)
-		btn.pressed.connect(_on_player_unit_clicked.bind(member))
-		player_side.add_child(btn)
+		var is_disabled: bool = (member["hp"] <= 0)
+		var unit_node := _create_unit_node(member, is_sel, is_disabled, _on_player_unit_clicked)
+		player_side.add_child(unit_node)
 
 	for enemy in enemies:
-		var btn := Button.new()
-		btn.text = "%s  HP: %d/%d" % [enemy["name"], enemy["hp"], enemy["max_hp"]]
-		btn.disabled = (enemy["hp"] <= 0 or selected_attacker.is_empty())
-		btn.pressed.connect(_on_enemy_unit_clicked.bind(enemy))
-		enemy_side.add_child(btn)
+		var is_disabled: bool = (enemy["hp"] <= 0 or selected_attacker.is_empty())
+		var unit_node := _create_unit_node(enemy, false, is_disabled, _on_enemy_unit_clicked)
+		enemy_side.add_child(unit_node)
+
+func _create_unit_node(unit: Dictionary, is_selected: bool, is_disabled: bool, on_click: Callable) -> VBoxContainer:
+	var wrapper := VBoxContainer.new()
+	wrapper.alignment = BoxContainer.ALIGNMENT_END
+	wrapper.add_theme_constant_override("separation", 4)
+
+	# 1. Placeholder green HP bar with "current / max" text overlaid
+	var hp_bar := ProgressBar.new()
+	hp_bar.min_value = 0
+	hp_bar.max_value = int(unit.get("max_hp", 100))
+	hp_bar.value = int(unit.get("hp", hp_bar.max_value))
+	hp_bar.show_percentage = false
+	hp_bar.custom_minimum_size = Vector2(120, 22)
+
+	var bg_style := StyleBoxFlat.new()
+	bg_style.bg_color = Color(0.18, 0.18, 0.18, 0.9)
+	hp_bar.add_theme_stylebox_override("background", bg_style)
+
+	var fill_style := StyleBoxFlat.new()
+	fill_style.bg_color = Color(0.22, 0.78, 0.28, 1.0)
+	hp_bar.add_theme_stylebox_override("fill", fill_style)
+
+	var hp_label := Label.new()
+	hp_label.text = "%d / %d" % [int(hp_bar.value), int(hp_bar.max_value)]
+	hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hp_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hp_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	hp_bar.add_child(hp_label)
+
+	wrapper.add_child(hp_bar)
+
+	# 2. Sprite if available, otherwise fallback to a normal Button
+	var sprite_path: String = unit.get("sprite", "")
+	if sprite_path != "" and ResourceLoader.exists(sprite_path):
+		var sprite_btn := TextureButton.new()
+		sprite_btn.texture_normal = load(sprite_path)
+		sprite_btn.ignore_texture_size = true
+		sprite_btn.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		sprite_btn.custom_minimum_size = Vector2(160, 160)
+		sprite_btn.disabled = is_disabled
+
+		# Visual feedback for selected / unselected / dead
+		if unit["hp"] <= 0:
+			sprite_btn.modulate = Color(0.35, 0.35, 0.35, 0.7)
+		elif is_selected:
+			sprite_btn.modulate = Color(1.0, 1.0, 1.0, 1.0)
+		else:
+			sprite_btn.modulate = Color(0.8, 0.8, 0.8, 1.0)
+
+		sprite_btn.pressed.connect(on_click.bind(unit))
+		wrapper.add_child(sprite_btn)
+	else:
+		var fallback_btn := Button.new()
+		var unit_name: String = unit.get("name", "Unit")
+		fallback_btn.text = ("> " + unit_name + " <") if is_selected else unit_name
+		fallback_btn.custom_minimum_size = Vector2(120, 64)
+		fallback_btn.disabled = is_disabled
+		fallback_btn.pressed.connect(on_click.bind(unit))
+		wrapper.add_child(fallback_btn)
+
+	return wrapper
 
 func _on_player_unit_clicked(member: Dictionary) -> void:
 	selected_attacker = member
