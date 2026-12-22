@@ -21,6 +21,8 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=417410220]
 layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
 
 [node name="TopBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=161405941]
 layout_mode = 2
@@ -28,17 +30,31 @@ theme_override_constants/separation = 24
 
 [node name="SaveBackButton" type="Button" parent="MarginContainer/VBoxContainer/TopBar" unique_id=1692989899]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-text = "Save and Quit"
+theme_override_font_sizes/font_size = 16
+text = "Back
+"
 
 [node name="StageLabel" type="Label" parent="MarginContainer/VBoxContainer/TopBar" unique_id=747882682]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "[Stage - Level]"
 horizontal_alignment = 1
 
-[node name="MapContainer" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1322196160]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=682646885]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=304169678]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MapContainer" type="Control" parent="MarginContainer/VBoxContainer/ScrollContainer/CenterContainer" unique_id=1322196160]
 unique_name_in_owner = true
 layout_mode = 2
