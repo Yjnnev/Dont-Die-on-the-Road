@@ -19,7 +19,7 @@ const STARTER_CLASSES = {
 		"def": 6,
 		"spd": 12,
 		"skills": ["Firebolt", "Heal"],
-		"sprite": ""
+		"sprite": "res://assets/units/mage.png"
 	},
 	"rogue": {
 		"name": "Rogue",
@@ -29,7 +29,7 @@ const STARTER_CLASSES = {
 		"def": 8,
 		"spd": 18,
 		"skills": ["Backstab", "Quick Step"],
-		"sprite": ""
+		"sprite": "res://assets/units/rogue.png"
 	}
 }
 

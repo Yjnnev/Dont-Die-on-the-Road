@@ -1,0 +1,524 @@
+=== TREE ===
+.
+./.editorconfig
+./assets
+./assets/fonts
+./assets/fonts/nokiafc22.ttf
+./assets/ui
+./assets/ui/button1_hovered.png
+./assets/ui/button1_normal.png
+./assets/ui/button1_pressed.png
+./assets/ui/icons
+./assets/ui/icons/battle_icon.png
+./assets/ui/icons/boss_icon.png
+./assets/ui/icons/campfire_icon.png
+./assets/ui/icons/coin_icon.png
+./assets/ui/icons/elite_icon.png
+./assets/ui/icons/marked_icon.png
+./assets/ui/icons/mystery_icon.png
+./assets/ui/icons/recruit_icon.png
+./assets/ui/icons/shop_icon.png
+./assets/units
+./assets/units/knight.png
+./context.txt
+./data
+./data/character_data.gd
+./data/enemy_data.gd
+./default_theme.tres
+./icon.svg
+./project.godot
+./scenes
+./scenes/battle_screen.tscn
+./scenes/campfire_screen.tscn
+./scenes/class_select.tscn
+./scenes/main_menu.tscn
+./scenes/map_screen.tscn
+./scenes/mystery_screen.tscn
+./scenes/recruit_screen.tscn
+./scenes/shop_screen.tscn
+./scripts
+./scripts/battle_screen.gd
+./scripts/campfire_screen.gd
+./scripts/class_select.gd
+./scripts/game_state.gd
+./scripts/main_menu.gd
+./scripts/map_generator.gd
+./scripts/map_screen.gd
+./scripts/mystery_screen.gd
+./scripts/recruit_screen.gd
+./scripts/shop_screen.gd
+
+=== scripts/game_state.gd ===
+extends Node
+
+const DIFFICULTY_CONFIG := {
+	"easy":   { "label": "Easy",   "max_stages": 3, "base_mult": 1.0, "stage_growth": 0.15 },
+	"medium": { "label": "Medium", "max_stages": 5, "base_mult": 1.2, "stage_growth": 0.20 },
+	"hard":   { "label": "Hard",   "max_stages": 8, "base_mult": 1.4, "stage_growth": 0.25 },
+}
+
+const SAVE_PATH := "user://save_run.json"
+const MAX_CONTINUES := 3
+
+var difficulty: String = "medium"
+var current_stage: int = 1
+var max_stages: int = 5
+var selected_class: String = ""
+var gold: int = 50
+var current_floor: int = 0
+var current_node: Dictionary = {}
+var map_data: Array = []
+var party: Array = []
+
+var continues_used: int = 0
+var saved_scene: String = ""
+
+func start_new_run(class_id: String, diff_id: String = "") -> void:
+	if diff_id != "":
+		difficulty = diff_id
+	max_stages = DIFFICULTY_CONFIG[difficulty]["max_stages"]
+	current_stage = 1
+	continues_used = 0
+	saved_scene = ""
+	delete_save()
+
+	selected_class = class_id
+	gold = 50
+	current_floor = 0
+	current_node.clear()
+	map_data.clear()
+	party.clear()
+	party.append(CharacterData.create_character(class_id))
+
+func get_enemy_scale() -> float:
+	var cfg: Dictionary = DIFFICULTY_CONFIG[difficulty]
+	return cfg["base_mult"] + (current_stage - 1) * cfg["stage_growth"]
+
+func advance_stage() -> bool:
+	if current_stage >= max_stages:
+		return false # Run completed!
+	current_stage += 1
+	current_floor = 0
+	current_node.clear()
+	map_data.clear() # Forces map_screen to generate a fresh map
+	return true
+
+func has_save() -> bool:
+	return FileAccess.file_exists(SAVE_PATH)
+
+func get_continues_left() -> int:
+	return maxi(0, MAX_CONTINUES - continues_used)
+
+func save_run(scene_path: String) -> void:
+	saved_scene = scene_path
+	var data := {
+		"difficulty": difficulty,
+		"current_stage": current_stage,
+		"max_stages": max_stages,
+		"selected_class": selected_class,
+		"gold": gold,
+		"current_floor": current_floor,
+		"current_node": current_node,
+		"map_data": map_data,
+		"party": party,
+		"continues_used": continues_used,
+		"saved_scene": saved_scene
+	}
+	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if file:
+		file.store_string(JSON.stringify(data))
+		file.close()
+
+func load_run() -> bool:
+	if not has_save():
+		return false
+	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if not file:
+		return false
+	var parsed = JSON.parse_string(file.get_as_text())
+	file.close()
+
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return false
+
+	difficulty = parsed.get("difficulty", "medium")
+	current_stage = int(parsed.get("current_stage", 1))
+	max_stages = int(parsed.get("max_stages", 5))
+	selected_class = parsed.get("selected_class", "knight")
+	gold = int(parsed.get("gold", 50))
+	current_floor = int(parsed.get("current_floor", 0))
+	current_node = parsed.get("current_node", {})
+	map_data = parsed.get("map_data", [])
+	party = parsed.get("party", [])
+	continues_used = int(parsed.get("continues_used", 0))
+	saved_scene = parsed.get("saved_scene", "res://scenes/map_screen.tscn")
+
+	if continues_used >= MAX_CONTINUES:
+		return false
+
+	continues_used += 1
+	save_run(saved_scene) 
+	return true
+
+func delete_save() -> void:
+	if FileAccess.file_exists(SAVE_PATH):
+		DirAccess.remove_absolute(SAVE_PATH)
+
+=== scripts/map_screen.gd ===
+extends Control
+
+@onready var map_container: Control = %MapContainer
+@onready var save_back_btn: Button = %SaveBackButton
+@onready var stage_label: Label = %StageLabel
+@onready var scroll_container: ScrollContainer = $MarginContainer/VBoxContainer/ScrollContainer
+
+const NODE_ICONS := {
+	MapGenerator.NodeType.BATTLE: preload("res://assets/ui/icons/battle_icon.png"),
+	MapGenerator.NodeType.ELITE: preload("res://assets/ui/icons/elite_icon.png"),
+	MapGenerator.NodeType.CAMPFIRE: preload("res://assets/ui/icons/campfire_icon.png"),
+	MapGenerator.NodeType.SHOP: preload("res://assets/ui/icons/shop_icon.png"),
+	MapGenerator.NodeType.RECRUIT: preload("res://assets/ui/icons/recruit_icon.png"),
+	MapGenerator.NodeType.MYSTERY: preload("res://assets/ui/icons/mystery_icon.png"),
+	MapGenerator.NodeType.BOSS: preload("res://assets/ui/icons/boss_icon.png"),
+}
+
+const MARKED_ICON: Texture2D = preload("res://assets/ui/icons/marked_icon.png")
+
+const NODE_SIZE := Vector2(48, 48)
+const COL_SPACING := 130.0
+const FLOOR_SPACING := 68.0
+const OFFSET_Y := 24.0
+
+func _ready() -> void:
+	save_back_btn.pressed.connect(_on_save_back_pressed)
+
+	# Ensure the ScrollContainer fills the remaining screen space
+	scroll_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
+
+	if GameState.map_data.is_empty():
+		GameState.map_data = MapGenerator.generate_map()
+
+	stage_label.text = "[%d - %d]" % [GameState.current_stage, GameState.current_floor + 1]
+	_draw_map()
+
+func _get_node_pos(floor_idx: int, col_idx: int, total_floors: int) -> Vector2:
+	return Vector2(
+		col_idx * COL_SPACING,
+		OFFSET_Y + (total_floors - 1 - floor_idx) * FLOOR_SPACING
+	)
+
+func _draw_map() -> void:
+	for child in map_container.get_children():
+		child.queue_free()
+
+	var total_floors: int = GameState.map_data.size()
+	if total_floors == 0:
+		return
+
+	var max_cols: int = GameState.map_data[0].size()
+	var content_width: float = (max_cols - 1) * COL_SPACING + NODE_SIZE.x
+
+	# 1. Draw lines behind icons
+	for f in range(total_floors - 1):
+		var row: Array = GameState.map_data[f]
+		for c in range(row.size()):
+			var node = row[c]
+			if node == null:
+				continue
+			var start_pos := _get_node_pos(f, c, total_floors) + NODE_SIZE * 0.5
+			for next_col in node.get("next", []):
+				var next_idx: int = int(next_col)
+				var next_node = GameState.map_data[f + 1][next_idx]
+				if next_node == null:
+					continue
+				var end_pos := _get_node_pos(f + 1, next_idx, total_floors) + NODE_SIZE * 0.5
+				var line := Line2D.new()
+				line.add_point(start_pos)
+				line.add_point(end_pos)
+				line.width = 3.0
+				line.default_color = Color(0.85, 0.85, 0.85, 0.65)
+				line.z_index = -1
+				map_container.add_child(line)
+
+	# 2. Draw icon nodes on top
+	for f in range(total_floors):
+		var row: Array = GameState.map_data[f]
+		for c in range(row.size()):
+			var node = row[c]
+			if node == null:
+				continue
+
+			var node_type: int = int(node["type"])
+			var clickable: bool = _is_node_clickable(node)
+			var is_completed: bool = node.get("visited", false)
+
+			var btn := TextureButton.new()
+			btn.texture_normal = NODE_ICONS.get(node_type)
+			btn.ignore_texture_size = true
+			btn.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+			btn.custom_minimum_size = NODE_SIZE
+			btn.size = NODE_SIZE
+			btn.position = _get_node_pos(f, c, total_floors)
+			btn.disabled = not clickable
+
+			if is_completed:
+				btn.modulate = Color(0.8, 0.8, 0.8, 1.0)
+			elif not clickable:
+				btn.modulate = Color(0.45, 0.45, 0.45, 0.9)
+			else:
+				btn.modulate = Color(1.0, 1.0, 1.0, 1.0)
+
+			btn.pressed.connect(_on_node_clicked.bind(node))
+			map_container.add_child(btn)
+
+			if is_completed:
+				var mark := TextureRect.new()
+				mark.texture = MARKED_ICON
+				mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				mark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				mark.size = NODE_SIZE
+				mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				btn.add_child(mark)
+
+	map_container.custom_minimum_size = Vector2(
+		content_width,
+		total_floors * FLOOR_SPACING + 80.0
+	)
+
+func _is_node_clickable(node: Dictionary) -> bool:
+	if GameState.current_node.is_empty():
+		return int(node["floor"]) == 0
+	var next_list: Array = []
+	for col in GameState.current_node.get("next", []):
+		next_list.append(int(col))
+	return (
+		int(node["floor"]) == int(GameState.current_node["floor"]) + 1
+		and int(node["col"]) in next_list
+	)
+
+func _on_node_clicked(node: Dictionary) -> void:
+	node["visited"] = true
+	GameState.current_node = node
+	GameState.current_floor = int(node["floor"])
+
+	match int(node["type"]):
+		MapGenerator.NodeType.BATTLE, MapGenerator.NodeType.ELITE, MapGenerator.NodeType.BOSS:
+			get_tree().change_scene_to_file("res://scenes/battle_screen.tscn")
+		MapGenerator.NodeType.RECRUIT:
+			get_tree().change_scene_to_file("res://scenes/recruit_screen.tscn")
+		MapGenerator.NodeType.CAMPFIRE:
+			get_tree().change_scene_to_file("res://scenes/campfire_screen.tscn")
+		MapGenerator.NodeType.SHOP:
+			get_tree().change_scene_to_file("res://scenes/shop_screen.tscn")
+		MapGenerator.NodeType.MYSTERY:
+			get_tree().change_scene_to_file("res://scenes/mystery_screen.tscn")
+		_:
+			stage_label.text = "[%d - %d]" % [GameState.current_stage, GameState.current_floor + 1]
+			_draw_map()
+
+func _on_save_back_pressed() -> void:
+	GameState.save_run("res://scenes/map_screen.tscn")
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+
+=== scripts/battle_screen.gd ===
+extends Control
+
+@onready var player_side: VBoxContainer = %PlayerSide
+@onready var enemy_side: VBoxContainer = %EnemySide
+@onready var battle_log: Label = %BattleLog
+@onready var attack_btn: Button = %AttackButton
+@onready var back_btn: Button = %EndRunButton
+
+var enemies: Array = []
+var selected_attacker: Dictionary = {}
+var is_defeat: bool = false
+var is_run_complete: bool = false
+
+func _ready() -> void:
+	var node_type: MapGenerator.NodeType = GameState.current_node.get("type", MapGenerator.NodeType.BATTLE)
+	enemies = EnemyData.generate_encounter(node_type)
+
+	attack_btn.pressed.connect(_on_attack_pressed)
+	back_btn.pressed.connect(_on_back_pressed)
+	back_btn.visible = false
+
+	# Auto-select your first living hero for convenience
+	var first_hero = _get_first_alive(GameState.party)
+	if first_hero != null:
+		selected_attacker = first_hero
+
+	_refresh_ui()
+
+func _refresh_ui() -> void:
+	# Clear any editor dummy placeholders first
+	for c in player_side.get_children():
+		c.queue_free()
+	for c in enemy_side.get_children():
+		c.queue_free()
+
+	for member in GameState.party:
+		var is_sel: bool = (member == selected_attacker)
+		var is_disabled: bool = (member["hp"] <= 0)
+		var unit_node := _create_unit_node(member, is_sel, is_disabled, _on_player_unit_clicked)
+		player_side.add_child(unit_node)
+
+	for enemy in enemies:
+		var is_disabled: bool = (enemy["hp"] <= 0 or selected_attacker.is_empty())
+		var unit_node := _create_unit_node(enemy, false, is_disabled, _on_enemy_unit_clicked)
+		enemy_side.add_child(unit_node)
+
+func _create_unit_node(unit: Dictionary, is_selected: bool, is_disabled: bool, on_click: Callable) -> VBoxContainer:
+	var wrapper := VBoxContainer.new()
+	wrapper.alignment = BoxContainer.ALIGNMENT_END
+	wrapper.add_theme_constant_override("separation", 4)
+
+	# 1. Placeholder green HP bar with "current / max" text overlaid
+	var hp_bar := ProgressBar.new()
+	hp_bar.min_value = 0
+	hp_bar.max_value = int(unit.get("max_hp", 100))
+	hp_bar.value = int(unit.get("hp", hp_bar.max_value))
+	hp_bar.show_percentage = false
+	hp_bar.custom_minimum_size = Vector2(120, 22)
+
+	var bg_style := StyleBoxFlat.new()
+	bg_style.bg_color = Color(0.18, 0.18, 0.18, 0.9)
+	hp_bar.add_theme_stylebox_override("background", bg_style)
+
+	var fill_style := StyleBoxFlat.new()
+	fill_style.bg_color = Color(0.22, 0.78, 0.28, 1.0)
+	hp_bar.add_theme_stylebox_override("fill", fill_style)
+
+	var hp_label := Label.new()
+	hp_label.text = "%d / %d" % [int(hp_bar.value), int(hp_bar.max_value)]
+	hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hp_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hp_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	hp_bar.add_child(hp_label)
+
+	wrapper.add_child(hp_bar)
+
+	# 2. Sprite if available, otherwise fallback to a normal Button
+	var sprite_path: String = unit.get("sprite", "")
+	if sprite_path != "" and ResourceLoader.exists(sprite_path):
+		var sprite_btn := TextureButton.new()
+		sprite_btn.texture_normal = load(sprite_path)
+		sprite_btn.ignore_texture_size = true
+		sprite_btn.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		sprite_btn.custom_minimum_size = Vector2(160, 160)
+		sprite_btn.disabled = is_disabled
+
+		# Visual feedback for selected / unselected / dead
+		if unit["hp"] <= 0:
+			sprite_btn.modulate = Color(0.35, 0.35, 0.35, 0.7)
+		elif is_selected:
+			sprite_btn.modulate = Color(1.0, 1.0, 1.0, 1.0)
+		else:
+			sprite_btn.modulate = Color(0.8, 0.8, 0.8, 1.0)
+
+		sprite_btn.pressed.connect(on_click.bind(unit))
+		wrapper.add_child(sprite_btn)
+	else:
+		var fallback_btn := Button.new()
+		var unit_name: String = unit.get("name", "Unit")
+		fallback_btn.text = ("> " + unit_name + " <") if is_selected else unit_name
+		fallback_btn.custom_minimum_size = Vector2(120, 64)
+		fallback_btn.disabled = is_disabled
+		fallback_btn.pressed.connect(on_click.bind(unit))
+		wrapper.add_child(fallback_btn)
+
+	return wrapper
+
+func _on_player_unit_clicked(member: Dictionary) -> void:
+	selected_attacker = member
+	battle_log.text = "%s is ready! Click an enemy to attack." % member["name"]
+	_refresh_ui()
+
+func _on_enemy_unit_clicked(target: Dictionary) -> void:
+	if selected_attacker.is_empty() or selected_attacker["hp"] <= 0:
+		return
+	_execute_turn(selected_attacker, target)
+
+func _on_attack_pressed() -> void:
+	var attacker = selected_attacker if not selected_attacker.is_empty() and selected_attacker["hp"] > 0 else _get_first_alive(GameState.party)
+	var target = _get_first_alive(enemies)
+	if attacker == null or target == null:
+		return
+	_execute_turn(attacker, target)
+
+func _execute_turn(attacker: Dictionary, target: Dictionary) -> void:
+	# Player attacks chosen target
+	var dmg: int = maxi(1, attacker["atk"] - target["def"])
+	target["hp"] = maxi(0, target["hp"] - dmg)
+	battle_log.text = "%s hits %s for %d!" % [attacker["name"], target["name"], dmg]
+
+	if _get_first_alive(enemies) == null:
+		_on_victory()
+		return
+
+	# Enemy strikes back
+	var enemy_attacker = _get_first_alive(enemies)
+	var player_target = _get_first_alive(GameState.party)
+	var e_dmg: int = maxi(1, enemy_attacker["atk"] - player_target["def"])
+	player_target["hp"] = maxi(0, player_target["hp"] - e_dmg)
+	battle_log.text += "\n%s hits %s for %d!" % [enemy_attacker["name"], player_target["name"], e_dmg]
+
+	if _get_first_alive(GameState.party) == null:
+		_on_defeat()
+		return
+
+	# If selected hero got knocked out, auto-switch to the next alive hero
+	if selected_attacker["hp"] <= 0:
+		selected_attacker = _get_first_alive(GameState.party)
+
+	_refresh_ui()
+
+func _on_victory() -> void:
+	var total_gold := 0
+	for e in enemies:
+		total_gold += e["gold"]
+	GameState.gold += total_gold
+
+	var is_boss: bool = GameState.current_node.get("type") == MapGenerator.NodeType.BOSS
+	if is_boss:
+		var has_next_stage: bool = GameState.advance_stage()
+		if has_next_stage:
+			battle_log.text = "Boss defeated! Stage %d/%d unlocked! Earned %d gold." % [
+				GameState.current_stage, GameState.max_stages, total_gold
+			]
+			back_btn.text = "Next Stage"
+			is_run_complete = false
+		else:
+			battle_log.text = "VICTORY! You survived all %d stages of Don't Die on the Road!" % GameState.max_stages
+			back_btn.text = "Return to Menu"
+			is_run_complete = true
+	else:
+		battle_log.text = "Victory! Earned %d gold (Total: %d)." % [total_gold, GameState.gold]
+		back_btn.text = "Back to Map"
+		is_run_complete = false
+
+	attack_btn.visible = false
+	back_btn.visible = true
+	is_defeat = false
+	_refresh_ui()
+
+func _on_defeat() -> void:
+	battle_log.text = "Defeat! Your party fell."
+	attack_btn.visible = false
+	back_btn.text = "Return to Menu"
+	back_btn.visible = true
+	is_defeat = true
+	is_run_complete = false
+	_refresh_ui()
+
+func _get_first_alive(unit_list: Array):
+	for u in unit_list:
+		if u["hp"] > 0:
+			return u
+	return null
+
+func _on_back_pressed() -> void:
+	if is_defeat or is_run_complete:
+		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	else:
+		get_tree().change_scene_to_file("res://scenes/map_screen.tscn")

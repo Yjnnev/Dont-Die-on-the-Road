@@ -7,15 +7,15 @@ extends Control
 
 const NODE_ICONS := {
 	MapGenerator.NodeType.BATTLE: preload("res://assets/ui/icons/battle_icon.png"),
-	MapGenerator.NodeType.ELITE: preload("res://assets/ui/icons/elite_icon.png"),
-	MapGenerator.NodeType.CAMPFIRE: preload("res://assets/ui/icons/campfire_icon.png"),
-	MapGenerator.NodeType.SHOP: preload("res://assets/ui/icons/shop_icon.png"),
-	MapGenerator.NodeType.RECRUIT: preload("res://assets/ui/icons/recruit_icon.png"),
-	MapGenerator.NodeType.MYSTERY: preload("res://assets/ui/icons/mystery_icon.png"),
-	MapGenerator.NodeType.BOSS: preload("res://assets/ui/icons/boss_icon.png"),
+	MapGenerator.NodeType.ELITE: preload("res://assets/ui/icons/elite.png"),
+	MapGenerator.NodeType.CAMPFIRE: preload("res://assets/ui/icons/campfire.png"),
+	MapGenerator.NodeType.SHOP: preload("res://assets/ui/icons/shop.png"),
+	MapGenerator.NodeType.RECRUIT: preload("res://assets/ui/icons/recruit.png"),
+	MapGenerator.NodeType.MYSTERY: preload("res://assets/ui/icons/mystery.png"),
+	MapGenerator.NodeType.BOSS: preload("res://assets/ui/icons/boss.png"),
 }
 
-const MARKED_ICON: Texture2D = preload("res://assets/ui/icons/marked_icon.png")
+const MARKED_ICON: Texture2D = preload("res://assets/ui/icons/marked.png")
 
 const NODE_SIZE := Vector2(48, 48)
 const COL_SPACING := 130.0
@@ -96,11 +96,12 @@ func _draw_map() -> void:
 			btn.disabled = not clickable
 
 			if is_completed:
-				btn.modulate = Color(0.8, 0.8, 0.8, 1.0)
+				# Dims ONLY the base icon, leaving the crimson mark bright
+				btn.self_modulate = Color(0.45, 0.45, 0.45, 0.85)
 			elif not clickable:
-				btn.modulate = Color(0.45, 0.45, 0.45, 0.9)
+				btn.self_modulate = Color(0.45, 0.45, 0.45, 0.9)
 			else:
-				btn.modulate = Color(1.0, 1.0, 1.0, 1.0)
+				btn.self_modulate = Color(1.0, 1.0, 1.0, 1.0)
 
 			btn.pressed.connect(_on_node_clicked.bind(node))
 			map_container.add_child(btn)

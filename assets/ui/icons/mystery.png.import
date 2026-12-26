@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://biytqk612j2se"
-path="res://.godot/imported/boss_icon.png-3c952340e79f6709b1177919b54db9a6.ctex"
+uid="uid://xkrbotqbehjd"
+path="res://.godot/imported/mystery.png-0f6579fa356a4b1d3d1ee1fb79d5e7ed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/icons/boss_icon.png"
-dest_files=["res://.godot/imported/boss_icon.png-3c952340e79f6709b1177919b54db9a6.ctex"]
+source_file="res://assets/ui/icons/mystery.png"
+dest_files=["res://.godot/imported/mystery.png-0f6579fa356a4b1d3d1ee1fb79d5e7ed.ctex"]
 
 [params]
 

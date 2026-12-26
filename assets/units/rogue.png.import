@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cl7h3wd2j8bem"
-path="res://.godot/imported/recruit_icon.png-ac8ea5cc1ec9d92fe9407517bb10866a.ctex"
+uid="uid://dmneabvlc1lfa"
+path="res://.godot/imported/rogue.png-6cd185445a48ff54cde10690f102d81e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/icons/recruit_icon.png"
-dest_files=["res://.godot/imported/recruit_icon.png-ac8ea5cc1ec9d92fe9407517bb10866a.ctex"]
+source_file="res://assets/units/rogue.png"
+dest_files=["res://.godot/imported/rogue.png-6cd185445a48ff54cde10690f102d81e.ctex"]
 
 [params]
 

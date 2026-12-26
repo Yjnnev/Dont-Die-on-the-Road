@@ -39,13 +39,13 @@ static func generate_map(total_floors: int = 8, grid_columns: int = 5) -> Array:
 					grid[f][col]["next"].append(next_col)
 				col = next_col
 
-	# 3. Guarantee every column has at least 1 node AND connect it downward so its reachable
+	# 3. guarantee every column has at least 1 node AND connect it downward so its reachable
 	for c in range(grid_columns):
 		if not visited_cols.has(c):
 			var col: int = c
 			var start_floor: int = randi_range(1, maxi(1, total_floors - 2))
 
-			# Walk upward to the top floor
+			# walk upward to the top floor
 			for f in range(start_floor, total_floors):
 				if grid[f][col] == null:
 					grid[f][col] = {
@@ -60,7 +60,7 @@ static func generate_map(total_floors: int = 8, grid_columns: int = 5) -> Array:
 						grid[f][col]["next"].append(next_col)
 					col = next_col
 
-			# Connect the starting node to the nearest existing node on the floor below it
+			# connect the starting node to the nearest existing node on the floor below it
 			var prev_floor: int = start_floor - 1
 			var best_prev_col: int = -1
 			var best_dist: int = 999
@@ -87,7 +87,7 @@ static func generate_map(total_floors: int = 8, grid_columns: int = 5) -> Array:
 				if node["type"] == NodeType.RECRUIT:
 					recruits.append(node)
 
-	# Cap at max 3 total across the whole map
+	# cap at max 3 total across the whole map
 	recruits.shuffle()
 	while recruits.size() > max_recruits:
 		var extra = recruits.pop_back()

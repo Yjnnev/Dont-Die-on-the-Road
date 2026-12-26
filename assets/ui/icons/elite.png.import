@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chtbjdb7inw8f"
-path="res://.godot/imported/mystery_icon.png-d4831638fff450f23ebe71fdce5164e4.ctex"
+uid="uid://dd3k2x455w1ai"
+path="res://.godot/imported/elite.png-5f685f28e2017c921d7e0afc77e271f4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/icons/mystery_icon.png"
-dest_files=["res://.godot/imported/mystery_icon.png-d4831638fff450f23ebe71fdce5164e4.ctex"]
+source_file="res://assets/ui/icons/elite.png"
+dest_files=["res://.godot/imported/elite.png-5f685f28e2017c921d7e0afc77e271f4.ctex"]
 
 [params]
 

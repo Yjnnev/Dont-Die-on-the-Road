@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cm7sqja8hmta"
-path="res://.godot/imported/campfire_icon.png-46ee9d9b78413cca65038287fdfa96f4.ctex"
+uid="uid://dhlsonbwue8xl"
+path="res://.godot/imported/mage.png-7a15bd036c0b4e3dfe7b344cbf365179.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/icons/campfire_icon.png"
-dest_files=["res://.godot/imported/campfire_icon.png-46ee9d9b78413cca65038287fdfa96f4.ctex"]
+source_file="res://assets/units/mage.png"
+dest_files=["res://.godot/imported/mage.png-7a15bd036c0b4e3dfe7b344cbf365179.ctex"]
 
 [params]
 

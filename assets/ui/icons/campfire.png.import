@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://da73q1bahwfds"
-path="res://.godot/imported/coin_icon.png-69e0223e840e3985895583df7fad5141.ctex"
+uid="uid://cc2q7tkwrm1l7"
+path="res://.godot/imported/campfire.png-fd9437b8885b751460be7fe06a888298.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/icons/coin_icon.png"
-dest_files=["res://.godot/imported/coin_icon.png-69e0223e840e3985895583df7fad5141.ctex"]
+source_file="res://assets/ui/icons/campfire.png"
+dest_files=["res://.godot/imported/campfire.png-fd9437b8885b751460be7fe06a888298.ctex"]
 
 [params]
 
