@@ -12,8 +12,12 @@ var is_defeat: bool = false
 var is_run_complete: bool = false
 
 func _ready() -> void:
-	var node_type: MapGenerator.NodeType = GameState.current_node.get("type", MapGenerator.NodeType.BATTLE)
-	enemies = EnemyData.generate_encounter(node_type)
+	if GameState.active_enemies.size() > 0:
+		enemies = GameState.active_enemies
+	else:
+		var node_type: MapGenerator.NodeType = int(GameState.current_node.get("type", MapGenerator.NodeType.BATTLE)) as MapGenerator.NodeType
+		enemies = EnemyData.generate_encounter(node_type)
+		GameState.active_enemies = enemies
 
 	attack_btn.pressed.connect(_on_attack_pressed)
 	back_btn.pressed.connect(_on_back_pressed)
@@ -147,6 +151,7 @@ func _execute_turn(attacker: Dictionary, target: Dictionary) -> void:
 	if selected_attacker["hp"] <= 0:
 		selected_attacker = _get_first_alive(GameState.party)
 
+	GameState.save_run("res://scenes/battle_screen.tscn")
 	_refresh_ui()
 
 func _on_victory() -> void:
@@ -176,6 +181,9 @@ func _on_victory() -> void:
 	attack_btn.visible = false
 	back_btn.visible = true
 	is_defeat = false
+	
+	GameState.active_enemies.clear()
+	GameState.save_run("res://scenes/map_screen.tscn")
 	_refresh_ui()
 
 func _on_defeat() -> void:
@@ -185,6 +193,7 @@ func _on_defeat() -> void:
 	back_btn.visible = true
 	is_defeat = true
 	is_run_complete = false
+	GameState.active_enemies.clear()
 	_refresh_ui()
 
 func _get_first_alive(unit_list: Array):

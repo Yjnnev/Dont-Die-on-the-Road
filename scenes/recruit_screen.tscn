@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bdqncvg2gkafi"]
 
 [ext_resource type="Script" uid="uid://b4d21b04h1uuw" path="res://scripts/recruit_screen.gd" id="1_tk8mh"]
+[ext_resource type="PackedScene" uid="uid://dhbbaqibfxrhl" path="res://scenes/background.tscn" id="2_rqynh"]
+[ext_resource type="Texture2D" uid="uid://s0bfpwmromht" path="res://assets/backgrounds/recruitBG.jpeg" id="3_2fp2i"]
 
 [node name="RecruitScreen" type="Control" unique_id=382927310]
 layout_mode = 3
@@ -10,6 +12,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_tk8mh")
+
+[node name="Background" parent="." unique_id=591749282 instance=ExtResource("2_rqynh")]
+layout_mode = 1
+texture = ExtResource("3_2fp2i")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1594543820]
 layout_mode = 1

@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://cflmq2mooxigu"]
+
+[ext_resource type="Texture2D" uid="uid://bu87xhrkch85c" path="res://assets/ui/temp_card_frame.png" id="1_dn5fd"]
+[ext_resource type="Script" uid="uid://bhxchnqunyacr" path="res://scripts/character_card.gd" id="2_4q33c"]
+[ext_resource type="Texture2D" uid="uid://dhlsonbwue8xl" path="res://assets/units/mage.png" id="2_ifdgk"]
+[ext_resource type="Texture2D" uid="uid://duqetilqjrrcc" path="res://assets/ui/card_frame_icons/heart_stat.png" id="3_b148d"]
+[ext_resource type="Texture2D" uid="uid://qb57ox5lekma" path="res://assets/ui/card_frame_icons/attak_stat.png" id="4_rim5e"]
+[ext_resource type="Texture2D" uid="uid://c0cycjkmmn03f" path="res://assets/ui/card_frame_icons/defense_stat.png" id="5_4q33c"]
+[ext_resource type="Texture2D" uid="uid://bta6ykonjri4p" path="res://assets/ui/card_frame_icons/speed_stat.png" id="6_atmw7"]
+
+[node name="CharacterCard" type="TextureButton" unique_id=1085645188]
+custom_minimum_size = Vector2(240, 340)
+texture_normal = ExtResource("1_dn5fd")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("2_4q33c")
+
+[node name="NameLabel" type="Label" parent="." unique_id=70199171]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 25.0
+offset_right = 171.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.43137255, 0.2784314, 0.2, 1)
+theme_override_font_sizes/font_size = 14
+text = "Knight"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpriteRect" type="TextureRect" parent="." unique_id=1284415632]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 66.0
+offset_right = 177.0
+offset_bottom = 187.0
+texture = ExtResource("2_ifdgk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=843133887]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 221.0
+offset_right = 165.0
+offset_bottom = 301.0
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 0
+columns = 3
+
+[node name="HPIcon" type="TextureRect" parent="GridContainer" unique_id=689806650]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_b148d")
+expand_mode = 1
+
+[node name="HPLabel" type="Label" parent="GridContainer" unique_id=1839632346]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4312658, 0.2781601, 0.20160723, 1)
+theme_override_font_sizes/font_size = 12
+text = "HP:"
+vertical_alignment = 1
+
+[node name="HPValue" type="Label" parent="GridContainer" unique_id=349499159]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4312658, 0.2781601, 0.20160723, 1)
+theme_override_font_sizes/font_size = 12
+text = "120"
+
+[node name="ATKIcon" type="TextureRect" parent="GridContainer" unique_id=1143795850]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("4_rim5e")
+expand_mode = 1
+
+[node name="ATKLabel" type="Label" parent="GridContainer" unique_id=1801735593]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4312658, 0.2781601, 0.20160723, 1)
+theme_override_font_sizes/font_size = 12
+text = "ATK:"
+
+[node name="ATKValue" type="Label" parent="GridContainer" unique_id=188401972]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4312658, 0.2781601, 0.20160723, 1)
+theme_override_font_sizes/font_size = 12
+text = "18"
+
+[node name="DEFIcon" type="TextureRect" parent="GridContainer" unique_id=295030704]
+layout_mode = 2
+texture = ExtResource("5_4q33c")
+expand_mode = 5
+
+[node name="DEFLabel" type="Label" parent="GridContainer" unique_id=1057387791]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4312658, 0.2781601, 0.20160723, 1)
+theme_override_font_sizes/font_size = 12
+text = "DEF:"
+
+[node name="DEFValue" type="Label" parent="GridContainer" unique_id=1959909888]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4312658, 0.2781601, 0.20160723, 1)
+theme_override_font_sizes/font_size = 12
+text = "14"
+
+[node name="SPDIcon" type="TextureRect" parent="GridContainer" unique_id=1340992963]
+layout_mode = 2
+texture = ExtResource("6_atmw7")
+expand_mode = 5
+
+[node name="SPDLabel" type="Label" parent="GridContainer" unique_id=1836360640]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4312658, 0.2781601, 0.20160723, 1)
+theme_override_font_sizes/font_size = 12
+text = "SPD:"
+
+[node name="SPDValue" type="Label" parent="GridContainer" unique_id=188939812]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4312658, 0.2781601, 0.20160723, 1)
+theme_override_font_sizes/font_size = 12
+text = "8"

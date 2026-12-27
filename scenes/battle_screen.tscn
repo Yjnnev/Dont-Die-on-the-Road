@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://7inuivc52h2h"]
 
 [ext_resource type="Script" uid="uid://w8poyk6eqh12" path="res://scripts/battle_screen.gd" id="1_441kk"]
+[ext_resource type="PackedScene" uid="uid://dhbbaqibfxrhl" path="res://scenes/background.tscn" id="2_y5my5"]
+[ext_resource type="Texture2D" uid="uid://dwhavexbmkqt" path="res://assets/backgrounds/battlescreenBG.jpeg" id="3_6lb5u"]
 
 [node name="BattleScreen" type="Control" unique_id=773714412]
 layout_mode = 3
@@ -10,6 +12,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_441kk")
+
+[node name="Background" parent="." unique_id=591749282 instance=ExtResource("2_y5my5")]
+layout_mode = 1
+texture = ExtResource("3_6lb5u")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=374862731]
 layout_mode = 1

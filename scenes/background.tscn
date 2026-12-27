@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dhbbaqibfxrhl"]
+
+[ext_resource type="Texture2D" uid="uid://cgkxsi7i522o1" path="res://assets/backgrounds/temp_mainBG.jpeg" id="1_bkp1e"]
+
+[node name="Background" type="TextureRect" unique_id=591749282]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_bkp1e")
+expand_mode = 1
+stretch_mode = 6

@@ -18,6 +18,7 @@ var current_floor: int = 0
 var current_node: Dictionary = {}
 var map_data: Array = []
 var party: Array = []
+var active_enemies: Array = []
 
 var continues_used: int = 0
 var saved_scene: String = ""
@@ -38,6 +39,8 @@ func start_new_run(class_id: String, diff_id: String = "") -> void:
 	map_data.clear()
 	party.clear()
 	party.append(CharacterData.create_character(class_id))
+	
+	active_enemies.clear()
 
 func get_enemy_scale() -> float:
 	var cfg: Dictionary = DIFFICULTY_CONFIG[difficulty]
@@ -50,6 +53,7 @@ func advance_stage() -> bool:
 	current_floor = 0
 	current_node.clear()
 	map_data.clear() # Forces map_screen to generate a fresh map
+	active_enemies.clear()
 	return true
 
 func has_save() -> bool:
@@ -71,7 +75,8 @@ func save_run(scene_path: String) -> void:
 		"map_data": map_data,
 		"party": party,
 		"continues_used": continues_used,
-		"saved_scene": saved_scene
+		"saved_scene": saved_scene,
+		"active_enemies": active_enemies
 	}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file:
@@ -101,6 +106,7 @@ func load_run() -> bool:
 	party = parsed.get("party", [])
 	continues_used = int(parsed.get("continues_used", 0))
 	saved_scene = parsed.get("saved_scene", "res://scenes/map_screen.tscn")
+	active_enemies = parsed.get("active_enemies", [])
 
 	if continues_used >= MAX_CONTINUES:
 		return false

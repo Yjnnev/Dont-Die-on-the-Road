@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cswl0cgt34rgu"]
 
 [ext_resource type="Script" uid="uid://fmlgr2bm0t2j" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="PackedScene" uid="uid://dhbbaqibfxrhl" path="res://scenes/background.tscn" id="2_ekxnf"]
 
 [node name="MainMenu" type="Control" unique_id=415175685]
 layout_mode = 3
@@ -11,6 +12,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l6cm7")
 
+[node name="Background" parent="." unique_id=591749282 instance=ExtResource("2_ekxnf")]
+layout_mode = 1
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=995186952]
 layout_mode = 1
 anchors_preset = 15
@@ -19,36 +23,47 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CenterContainer" type="CenterContainer" parent="MarginContainer" unique_id=955855019]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CenterContainer" unique_id=2049806707]
-layout_mode = 2
-alignment = 1
-
-[node name="Label" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=2138547717]
-layout_mode = 2
+[node name="Label" type="Label" parent="." unique_id=2138547717]
+layout_mode = 0
+offset_left = 338.0
+offset_top = 134.0
+offset_right = 974.0
+offset_bottom = 194.0
 theme_override_font_sizes/font_size = 48
-text = "Dont Die on the Road!"
+text = "Don't Die on the Road!"
 
-[node name="ButtonContainer" type="VBoxContainer" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=358661797]
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="PlayButton" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer/ButtonContainer" unique_id=2146105834]
+[node name="PlayButton" type="Button" parent="." unique_id=2146105834]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
+layout_mode = 0
+offset_left = 461.0
+offset_top = 222.0
+offset_right = 1211.0
+offset_bottom = 472.0
+scale = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 48
 text = "Play"
 
-[node name="ContinueButton" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer/ButtonContainer" unique_id=800259824]
+[node name="ContinueButton" type="Button" parent="." unique_id=800259824]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
+layout_mode = 0
+offset_left = 461.0
+offset_top = 364.0
+offset_right = 1211.0
+offset_bottom = 614.0
+scale = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 48
 text = "Continue"
 
-[node name="QuitButton" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer/ButtonContainer" unique_id=1432825393]
+[node name="QuitButton" type="Button" parent="." unique_id=1432825393]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
+custom_minimum_size = Vector2(750, 250)
+layout_mode = 0
+offset_left = 460.0
+offset_top = 506.0
+offset_right = 1210.0
+offset_bottom = 756.0
+scale = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 48
 text = "Quit"

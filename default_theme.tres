@@ -1,40 +1,51 @@
 [gd_resource type="Theme" format=3 uid="uid://cv4uff2ubx52u"]
 
-[ext_resource type="Texture2D" uid="uid://cqce3b45b1pj7" path="res://assets/ui/button1_hovered.png" id="1_7j863"]
 [ext_resource type="FontFile" uid="uid://c8mkaockysr7a" path="res://assets/fonts/nokiafc22.ttf" id="1_e7bfs"]
-[ext_resource type="Texture2D" uid="uid://d1dgwvbtr6dvl" path="res://assets/ui/button1_normal.png" id="2_50bnw"]
-[ext_resource type="Texture2D" uid="uid://brgetvgkrrle8" path="res://assets/ui/button1_pressed.png" id="3_50bnw"]
+[ext_resource type="Texture2D" uid="uid://doi6oolfxidh6" path="res://assets/ui/ButtonTemplates.png" id="2_50bnw"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0hfno"]
+texture = ExtResource("2_50bnw")
+texture_margin_left = 64.0
+texture_margin_top = 64.0
+texture_margin_right = 65.0
+texture_margin_bottom = 65.0
+region_rect = Rect2(322, 905, 1405, 213)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3taad"]
-texture = ExtResource("1_7j863")
-texture_margin_left = 25.0
-texture_margin_top = 35.0
-texture_margin_right = 25.0
-texture_margin_bottom = 55.0
-region_rect = Rect2(0, 0, 120, 80)
+texture = ExtResource("2_50bnw")
+texture_margin_left = 66.0
+texture_margin_top = 65.0
+texture_margin_right = 66.0
+texture_margin_bottom = 64.0
+region_rect = Rect2(320, 432, 1408, 212)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cefca"]
 texture = ExtResource("2_50bnw")
-texture_margin_left = 25.0
-texture_margin_top = 35.0
-texture_margin_right = 25.0
-texture_margin_bottom = 55.0
-region_rect = Rect2(0, 0, 120, 80)
+texture_margin_left = 64.0
+texture_margin_top = 64.0
+texture_margin_right = 62.0
+texture_margin_bottom = 64.0
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+region_rect = Rect2(322, 194, 1404, 212)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ed8xq"]
-texture = ExtResource("3_50bnw")
-texture_margin_left = 25.0
-texture_margin_top = 40.0
-texture_margin_right = 25.0
+texture = ExtResource("2_50bnw")
+texture_margin_left = 66.0
+texture_margin_top = 53.0
+texture_margin_right = 65.0
 texture_margin_bottom = 50.0
-region_rect = Rect2(0, 0, 120, 80)
+region_rect = Rect2(321, 670, 1406, 211)
 
 [resource]
 default_font = ExtResource("1_e7bfs")
 default_font_size = 24
-Button/colors/font_color = Color(0.2509804, 0.2509804, 0.2509804, 1)
-Button/colors/font_hover_color = Color(0.078431375, 0.40392157, 0.47843137, 1)
-Button/colors/font_pressed_color = Color(0.078431375, 0.40392157, 0.47843137, 1)
+Button/colors/font_color = Color(0.9607843, 0.9019608, 0.78431374, 1)
+Button/colors/font_hover_color = Color(1, 0.96862745, 0.8784314, 1)
+Button/colors/font_pressed_color = Color(0.8392157, 0.74509805, 0.6117647, 1)
+Button/styles/disabled = SubResource("StyleBoxTexture_0hfno")
 Button/styles/hover = SubResource("StyleBoxTexture_3taad")
 Button/styles/normal = SubResource("StyleBoxTexture_cefca")
 Button/styles/pressed = SubResource("StyleBoxTexture_ed8xq")

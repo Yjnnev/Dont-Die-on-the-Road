@@ -7,7 +7,8 @@ const TEMPLATES := {
 		"atk": 7,
 		"def": 1,
 		"spd": 6,
-		"gold": 12
+		"gold": 12,
+		"sprite": "res://assets/units/enemy/slime.png"
 	},
 	"bandit": {
 		"name": "Bandit",
@@ -15,7 +16,8 @@ const TEMPLATES := {
 		"atk": 11,
 		"def": 3,
 		"spd": 10,
-		"gold": 20
+		"gold": 20,
+		"sprite": "res://assets/units/enemy/bandit.png"
 	},
 	"wolf": {
 		"name": "Dire Wolf",
@@ -23,7 +25,8 @@ const TEMPLATES := {
 		"atk": 13,
 		"def": 2,
 		"spd": 14,
-		"gold": 18
+		"gold": 18,
+		"sprite": "res://assets/units/enemy/wofl.png"
 	},
 	"golem": {
 		"name": "Stone Golem",
@@ -31,7 +34,8 @@ const TEMPLATES := {
 		"atk": 14,
 		"def": 6,
 		"spd": 4,
-		"gold": 40
+		"gold": 40,
+		"sprite": "res://assets/units/enemy/golem.png"
 	},
 	"boss_king": {
 		"name": "Road King",
@@ -39,7 +43,8 @@ const TEMPLATES := {
 		"atk": 18,
 		"def": 5,
 		"spd": 11,
-		"gold": 100
+		"gold": 100,
+		"sprite": "res://assets/units/enemy/roadking.png"
 	}
 }
 
@@ -55,8 +60,10 @@ static func create_enemy(enemy_id: String) -> Dictionary:
 		"def": int(round(t["def"] * scale)),
 		"spd": t["spd"], # keep speed flat so the order of the turns would feels consistent
 		"gold": int(round(t["gold"] * scale)),
+		"sprite": t.get("sprite", ""),
 		"is_player": false
 	}
+
 
 
 static func generate_encounter(node_type: MapGenerator.NodeType) -> Array:

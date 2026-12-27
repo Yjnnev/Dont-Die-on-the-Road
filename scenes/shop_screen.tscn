@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bqyw4jrgsweab"]
 
 [ext_resource type="Script" uid="uid://dr1kfrggnxci8" path="res://scripts/shop_screen.gd" id="1_ca2qj"]
+[ext_resource type="PackedScene" uid="uid://dhbbaqibfxrhl" path="res://scenes/background.tscn" id="2_kg3i0"]
+[ext_resource type="Texture2D" uid="uid://d1no6bt7gamdi" path="res://assets/backgrounds/shopBG.jpeg" id="3_neyh7"]
 
 [node name="ShopScreen" type="Control" unique_id=1723442675]
 layout_mode = 3
@@ -10,6 +12,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ca2qj")
+
+[node name="Background" parent="." unique_id=591749282 instance=ExtResource("2_kg3i0")]
+layout_mode = 1
+texture = ExtResource("3_neyh7")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1130153384]
 layout_mode = 1

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://befl3fh22gi3"]
 
 [ext_resource type="Script" uid="uid://wmpvgnuldip1" path="res://scripts/campfire_screen.gd" id="1_owvx3"]
+[ext_resource type="PackedScene" uid="uid://dhbbaqibfxrhl" path="res://scenes/background.tscn" id="2_cagxj"]
+[ext_resource type="Texture2D" uid="uid://3ntjy46ribwn" path="res://assets/backgrounds/campfireBG.jpeg" id="3_vm05q"]
 
 [node name="CampfireScreen" type="Control" unique_id=874039502]
 layout_mode = 3
@@ -10,6 +12,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_owvx3")
+
+[node name="Background" parent="." unique_id=591749282 instance=ExtResource("2_cagxj")]
+layout_mode = 1
+texture = ExtResource("3_vm05q")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2112704605]
 layout_mode = 1

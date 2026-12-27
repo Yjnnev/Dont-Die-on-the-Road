@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cxdacgxm6swyu"]
 
 [ext_resource type="Script" uid="uid://baek54wvv330a" path="res://scripts/map_screen.gd" id="1_pbrhm"]
+[ext_resource type="PackedScene" uid="uid://dhbbaqibfxrhl" path="res://scenes/background.tscn" id="2_bphxi"]
+[ext_resource type="Texture2D" uid="uid://kixb5n0k8ph6" path="res://assets/backgrounds/mapBG.jpeg" id="3_bprcc"]
 
 [node name="MapScreen" type="Control" unique_id=776818762]
 layout_mode = 3
@@ -10,6 +12,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_pbrhm")
+
+[node name="Background" parent="." unique_id=591749282 instance=ExtResource("2_bphxi")]
+layout_mode = 1
+texture = ExtResource("3_bprcc")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=290337423]
 layout_mode = 1
@@ -24,27 +30,6 @@ layout_mode = 2
 size_flags_horizontal = 17
 size_flags_vertical = 17
 
-[node name="TopBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=161405941]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="SaveBackButton" type="Button" parent="MarginContainer/VBoxContainer/TopBar" unique_id=1692989899]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-theme_override_font_sizes/font_size = 16
-text = "Back
-"
-
-[node name="StageLabel" type="Label" parent="MarginContainer/VBoxContainer/TopBar" unique_id=747882682]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "[Stage - Level]"
-horizontal_alignment = 1
-
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=682646885]
 layout_mode = 2
 size_flags_horizontal = 17
@@ -58,3 +43,28 @@ size_flags_vertical = 3
 [node name="MapContainer" type="Control" parent="MarginContainer/VBoxContainer/ScrollContainer/CenterContainer" unique_id=1322196160]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="SaveBackButton" type="Button" parent="." unique_id=1692989899]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 0
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 300.0
+offset_bottom = 210.0
+scale = Vector2(0.5, 0.5)
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Back
+"
+
+[node name="StageLabel" type="Label" parent="." unique_id=747882682]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 209.0
+offset_top = 76.0
+offset_right = 607.0
+offset_bottom = 106.0
+theme_override_font_sizes/font_size = 24
+text = "[Stage - Level]"
