@@ -3,7 +3,6 @@ extends Control
 @onready var map_container: Control = %MapContainer
 @onready var save_back_btn: Button = %SaveBackButton
 @onready var stage_label: Label = %StageLabel
-@onready var scroll_container: ScrollContainer = $MarginContainer/VBoxContainer/ScrollContainer
 
 const NODE_ICONS := {
 	MapGenerator.NodeType.BATTLE: preload("res://assets/ui/icons/battle_icon.png"),
@@ -19,15 +18,11 @@ const MARKED_ICON: Texture2D = preload("res://assets/ui/icons/marked.png")
 
 const NODE_SIZE := Vector2(48, 48)
 const COL_SPACING := 130.0
-const FLOOR_SPACING := 68.0
-const OFFSET_Y := 24.0
+const FLOOR_SPACING := 56.0
+const OFFSET_Y := 16.0
 
 func _ready() -> void:
 	save_back_btn.pressed.connect(_on_save_back_pressed)
-
-	# Ensure the ScrollContainer fills the remaining screen space
-	scroll_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
 
 	if GameState.map_data.is_empty():
 		GameState.map_data = MapGenerator.generate_map()
@@ -70,8 +65,7 @@ func _draw_map() -> void:
 				line.add_point(start_pos)
 				line.add_point(end_pos)
 				line.width = 3.0
-				line.default_color = Color(0.85, 0.85, 0.85, 0.65)
-				line.z_index = -1
+				line.default_color = Color(0.043, 0.024, 0.165, 0.475)
 				map_container.add_child(line)
 
 	# 2. Draw icon nodes on top
@@ -117,7 +111,7 @@ func _draw_map() -> void:
 
 	map_container.custom_minimum_size = Vector2(
 		content_width,
-		total_floors * FLOOR_SPACING + 80.0
+		(total_floors - 1) * FLOOR_SPACING + NODE_SIZE.y + OFFSET_Y * 2.0
 	)
 
 func _is_node_clickable(node: Dictionary) -> bool:
