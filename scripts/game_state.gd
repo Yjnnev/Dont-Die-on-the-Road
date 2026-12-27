@@ -7,7 +7,7 @@ const DIFFICULTY_CONFIG := {
 }
 
 const SAVE_PATH := "user://save_run.json"
-const MAX_CONTINUES := 3
+const MAX_CONTINUES := 10
 
 var difficulty: String = "medium"
 var current_stage: int = 1
@@ -58,6 +58,21 @@ func advance_stage() -> bool:
 
 func has_save() -> bool:
 	return FileAccess.file_exists(SAVE_PATH)
+	
+func get_saved_progress() -> Dictionary:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return {"stage": 1, "floor": 0}
+	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if file == null:
+		return {"stage": 1, "floor": 0}
+	var data = JSON.parse_string(file.get_as_text())
+	file.close()
+	if data is Dictionary:
+		return {
+			"stage": int(data.get("current_stage", 1)),
+			"floor": int(data.get("current_floor", 0)),
+		}
+	return {"stage": 1, "floor": 0}
 
 func get_continues_left() -> int:
 	return maxi(0, MAX_CONTINUES - continues_used)

@@ -11,8 +11,9 @@ func _ready() -> void:
 
 	if GameState.has_save():
 		var left: int = GameState.get_continues_left()
+		var progress: Dictionary = GameState.get_saved_progress()
 		continue_btn.visible = true
-		continue_btn.text = "Continue (%d/%d left)" % [left, GameState.MAX_CONTINUES]
+		continue_btn.text = "Continue [%d - %d]" % [progress["stage"], progress["floor"] + 1]
 		continue_btn.disabled = (left <= 0)
 	else:
 		continue_btn.visible = false
