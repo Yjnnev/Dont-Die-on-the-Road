@@ -40,7 +40,7 @@ const TEMPLATES := {
 	"boss_king": {
 		"name": "Road King",
 		"max_hp": 160,
-		"atk": 18,
+		"atk": 10,
 		"def": 5,
 		"spd": 11,
 		"gold": 100,

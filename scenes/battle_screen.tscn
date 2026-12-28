@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://w8poyk6eqh12" path="res://scripts/battle_screen.gd" id="1_441kk"]
 [ext_resource type="PackedScene" uid="uid://dhbbaqibfxrhl" path="res://scenes/background.tscn" id="2_y5my5"]
 [ext_resource type="Texture2D" uid="uid://dwhavexbmkqt" path="res://assets/backgrounds/battlescreenBG.jpeg" id="3_6lb5u"]
+[ext_resource type="PackedScene" uid="uid://42424cluqgvi" path="res://scenes/battle_unit.tscn" id="4_jwmpd"]
+[ext_resource type="Texture2D" uid="uid://00lfta6nm8ww" path="res://assets/units/enemy/roadking.png" id="5_jwmpd"]
 
 [node name="BattleScreen" type="Control" unique_id=773714412]
 layout_mode = 3
@@ -17,80 +19,238 @@ script = ExtResource("1_441kk")
 layout_mode = 1
 texture = ExtResource("3_6lb5u")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=374862731]
+[node name="PlayerSide" type="Control" parent="." unique_id=766062012]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 560.0
+offset_top = 24.0
+offset_right = 560.0
+offset_bottom = 692.0
+
+[node name="Slot1" type="Control" parent="PlayerSide" unique_id=1871766668]
+anchors_preset = 0
+offset_top = 319.0
+offset_right = 135.0
+offset_bottom = 349.0
+
+[node name="BattleUnit" parent="PlayerSide/Slot1" unique_id=1530523772 instance=ExtResource("4_jwmpd")]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_left = -0.56296295
+anchor_top = 1.1666666
+anchor_right = 0.62222224
+anchor_bottom = 7.366667
+metadata/_edit_use_anchors_ = true
+
+[node name="Slot2" type="Control" parent="PlayerSide" unique_id=994991441]
+anchors_preset = 0
+offset_top = 285.0
+offset_right = 135.0
+offset_bottom = 315.0
+
+[node name="BattleUnit" parent="PlayerSide/Slot2" unique_id=74787358 instance=ExtResource("4_jwmpd")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -1.7629629
+anchor_top = 5.0333333
+anchor_right = -0.5777778
+anchor_bottom = 11.233334
+metadata/_edit_use_anchors_ = true
+
+[node name="Slot3" type="Control" parent="PlayerSide" unique_id=1146960674]
+anchors_preset = 0
+offset_top = 353.0
+offset_right = 135.0
+offset_bottom = 383.0
+
+[node name="BattleUnit" parent="PlayerSide/Slot3" unique_id=1329769930 instance=ExtResource("4_jwmpd")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -2.6444445
+anchor_top = -0.06666667
+anchor_right = -1.4592593
+anchor_bottom = 6.133333
+metadata/_edit_use_anchors_ = true
+
+[node name="Slot4" type="Control" parent="PlayerSide" unique_id=764368311]
+anchors_preset = 0
+offset_top = 353.0
+offset_right = 135.0
+offset_bottom = 383.0
+
+[node name="BattleUnit" parent="PlayerSide/Slot4" unique_id=1425043070 instance=ExtResource("4_jwmpd")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -3.214815
+anchor_top = 1.9666667
+anchor_right = -2.0296297
+anchor_bottom = 8.166667
+metadata/_edit_use_anchors_ = true
+
+[node name="Slot5" type="Control" parent="PlayerSide" unique_id=567786811]
+anchors_preset = 0
+offset_top = 706.0
+offset_right = 135.0
+offset_bottom = 736.0
+
+[node name="BattleUnit" parent="PlayerSide/Slot5" unique_id=1345956019 instance=ExtResource("4_jwmpd")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -3.9925926
+anchor_top = -11.4
+anchor_right = -2.8074074
+anchor_bottom = -5.2
+metadata/_edit_use_anchors_ = true
+
+[node name="EnemySide" type="Control" parent="." unique_id=1690980119]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 640.0
+offset_top = 24.0
+offset_right = 640.0
+offset_bottom = 692.0
+
+[node name="Slot1" type="Control" parent="EnemySide" unique_id=436667421]
+layout_mode = 1
+anchor_top = 0.38173652
+anchor_bottom = 0.6601796
+offset_left = 37.0
+offset_top = 99.0
+offset_right = 197.0
+offset_bottom = 99.00003
+metadata/_edit_group_ = true
+
+[node name="BattleUnit" parent="EnemySide/Slot1" unique_id=132082245 instance=ExtResource("4_jwmpd")]
+layout_mode = 1
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=624512921]
-layout_mode = 2
+[node name="SpriteButton" parent="EnemySide/Slot1/BattleUnit" index="0" unique_id=1412618687]
+texture_normal = ExtResource("5_jwmpd")
 
-[node name="SaveBackButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=772151096]
+[node name="Slot2" type="Control" parent="EnemySide" unique_id=324810309]
+layout_mode = 1
+anchor_top = 0.38173652
+anchor_bottom = 0.6601796
+offset_left = 272.0
+offset_top = 120.0
+offset_right = 432.0
+offset_bottom = 120.00003
+metadata/_edit_group_ = true
+
+[node name="BattleUnit" parent="EnemySide/Slot2" unique_id=1720386941 instance=ExtResource("4_jwmpd")]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+metadata/_edit_use_anchors_ = true
+
+[node name="SpriteButton" parent="EnemySide/Slot2/BattleUnit" index="0" unique_id=1412618687]
+texture_normal = ExtResource("5_jwmpd")
+
+[node name="Slot3" type="Control" parent="EnemySide" unique_id=1250585823]
+layout_mode = 1
+anchor_top = 0.38173652
+anchor_bottom = 0.6601796
+offset_left = 176.0
+offset_top = 208.0
+offset_right = 336.0
+offset_bottom = 208.00003
+metadata/_edit_group_ = true
+
+[node name="BattleUnit" parent="EnemySide/Slot3" unique_id=633593370 instance=ExtResource("4_jwmpd")]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+metadata/_edit_use_anchors_ = true
+
+[node name="SpriteButton" parent="EnemySide/Slot3/BattleUnit" index="0" unique_id=1412618687]
+texture_normal = ExtResource("5_jwmpd")
+
+[node name="Slot4" type="Control" parent="EnemySide" unique_id=631618724]
+layout_mode = 1
+anchor_top = 0.38173652
+anchor_bottom = 0.6601796
+offset_left = 472.0
+offset_top = 133.0
+offset_right = 632.0
+offset_bottom = 133.00003
+metadata/_edit_group_ = true
+
+[node name="BattleUnit" parent="EnemySide/Slot4" unique_id=137478486 instance=ExtResource("4_jwmpd")]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+metadata/_edit_use_anchors_ = true
+
+[node name="SpriteButton" parent="EnemySide/Slot4/BattleUnit" index="0" unique_id=1412618687]
+texture_normal = ExtResource("5_jwmpd")
+
+[node name="Slot5" type="Control" parent="EnemySide" unique_id=1760722129]
+layout_mode = 1
+anchor_top = 0.38173652
+anchor_bottom = 0.6601796
+offset_left = 374.0
+offset_top = 209.0
+offset_right = 534.0
+offset_bottom = 209.00003
+metadata/_edit_group_ = true
+
+[node name="BattleUnit" parent="EnemySide/Slot5" unique_id=1963505793 instance=ExtResource("4_jwmpd")]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+metadata/_edit_use_anchors_ = true
+
+[node name="SpriteButton" parent="EnemySide/Slot5/BattleUnit" index="0" unique_id=1412618687]
+texture_normal = ExtResource("5_jwmpd")
+
+[node name="BattleLog" type="Label" parent="." unique_id=365707756]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 0
-text = "Save and Quit"
-
-[node name="Arena" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1327339083]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 160
-alignment = 1
-
-[node name="PlayerSide" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Arena" unique_id=1348778289]
-unique_name_in_owner = true
-layout_mode = 2
-alignment = 1
-
-[node name="Dummy1" type="Label" parent="MarginContainer/VBoxContainer/Arena/PlayerSide" unique_id=1501875231]
-layout_mode = 2
-text = "Dummy 1"
-
-[node name="Dummy2" type="Label" parent="MarginContainer/VBoxContainer/Arena/PlayerSide" unique_id=1452691831]
-layout_mode = 2
-text = "Dummy 2"
-
-[node name="Dummy3" type="Label" parent="MarginContainer/VBoxContainer/Arena/PlayerSide" unique_id=2101547053]
-layout_mode = 2
-text = "Dummy 3"
-
-[node name="EnemySide" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Arena" unique_id=59088354]
-unique_name_in_owner = true
-layout_mode = 2
-alignment = 1
-
-[node name="Enemy1" type="Label" parent="MarginContainer/VBoxContainer/Arena/EnemySide" unique_id=1055492940]
-layout_mode = 2
-text = "Enemy 1"
-
-[node name="Enemy2" type="Label" parent="MarginContainer/VBoxContainer/Arena/EnemySide" unique_id=1021878503]
-layout_mode = 2
-text = "Enemy 2"
-
-[node name="Enemy3" type="Label" parent="MarginContainer/VBoxContainer/Arena/EnemySide" unique_id=1979593996]
-layout_mode = 2
-text = "Enemy 3"
-
-[node name="BattleLog" type="Label" parent="MarginContainer/VBoxContainer" unique_id=365707756]
-unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
+offset_left = 49.0
+offset_top = 57.0
+offset_right = 1265.0
+offset_bottom = 134.0
 text = "Battle Start!"
 horizontal_alignment = 1
 
-[node name="Actions" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1166684595]
-layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="AttackButton" type="Button" parent="MarginContainer/VBoxContainer/Actions" unique_id=1199391457]
+[node name="AttackButton" type="Button" parent="." unique_id=1199391457]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -141.0
+offset_right = 376.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 48
 text = "Attack"
 
-[node name="EndRunButton" type="Button" parent="MarginContainer/VBoxContainer/Actions" unique_id=1488069436]
+[node name="SaveAndQuitButton" type="Button" parent="." unique_id=772151096]
 unique_name_in_owner = true
-layout_mode = 2
-text = "Back to Map"
+layout_mode = 0
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 377.0
+offset_bottom = 210.0
+scale = Vector2(0.5, 0.5)
+size_flags_horizontal = 0
+text = "Save and Quit"
+
+[editable path="EnemySide/Slot1/BattleUnit"]
+[editable path="EnemySide/Slot2/BattleUnit"]
+[editable path="EnemySide/Slot3/BattleUnit"]
+[editable path="EnemySide/Slot4/BattleUnit"]
+[editable path="EnemySide/Slot5/BattleUnit"]

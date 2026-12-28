@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dv2ecf43jua5w"]
+
+[ext_resource type="PackedScene" uid="uid://dhbbaqibfxrhl" path="res://scenes/background.tscn" id="1_ws5tn"]
+[ext_resource type="Texture2D" uid="uid://ckeprvd8dfb74" path="res://assets/backgrounds/defeatBG.jpeg" id="2_py13i"]
+[ext_resource type="Script" uid="uid://by1510nc5nj4m" path="res://scripts/end_screen.gd" id="3_lccwt"]
+
+[node name="DefeatScreen" type="Control" unique_id=1107582834]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" parent="." unique_id=591749282 instance=ExtResource("1_ws5tn")]
+layout_mode = 1
+texture = ExtResource("2_py13i")
+script = ExtResource("3_lccwt")
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1569465794]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -117.0
+offset_top = 137.0
+offset_right = 117.0
+offset_bottom = 197.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9019608, 0.78431374, 1)
+theme_override_font_sizes/font_size = 48
+text = "Defeat!"
+horizontal_alignment = 1
+
+[node name="MenuButton" type="Button" parent="." unique_id=2093124033]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 523.0
+offset_top = 488.0
+offset_right = 1031.0
+offset_bottom = 694.0
+scale = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 36
+text = "Return to menu"

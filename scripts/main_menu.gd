@@ -17,6 +17,7 @@ func _ready() -> void:
 		continue_btn.disabled = (left <= 0)
 	else:
 		continue_btn.visible = false
+		quit_btn.position = continue_btn.position
 
 func _on_continue_pressed() -> void:
 	if GameState.load_run():

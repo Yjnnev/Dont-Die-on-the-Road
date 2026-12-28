@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://42424cluqgvi"]
+
+[ext_resource type="Texture2D" uid="uid://bkm4mc81oagxp" path="res://assets/units/knight.png" id="1_trae8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_njnh6"]
+bg_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gw114"]
+bg_color = Color(0.7882353, 0.21176471, 0.21176471, 1)
+
+[node name="BattleUnit" type="VBoxContainer" unique_id=1530523772]
+alignment = 2
+
+[node name="SpriteButton" type="TextureButton" parent="." unique_id=1412618687]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+texture_normal = ExtResource("1_trae8")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HPBar" type="ProgressBar" parent="." unique_id=2074088991]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 22)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_njnh6")
+theme_override_styles/fill = SubResource("StyleBoxFlat_gw114")
+value = 80.0
+show_percentage = false
+
+[node name="HPLabel" type="Label" parent="HPBar" unique_id=641320933]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+text = "80/100 "
+horizontal_alignment = 1
+vertical_alignment = 1

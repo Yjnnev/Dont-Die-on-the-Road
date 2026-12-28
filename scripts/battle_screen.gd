@@ -1,10 +1,12 @@
 extends Control
 
-@onready var player_side: VBoxContainer = %PlayerSide
-@onready var enemy_side: VBoxContainer = %EnemySide
+const BATTLE_UNIT_SCENE := preload("res://scenes/battle_unit.tscn")
+
+@onready var player_side: Control = %PlayerSide
+@onready var enemy_side: Control = %EnemySide
 @onready var battle_log: Label = %BattleLog
 @onready var attack_btn: Button = %AttackButton
-@onready var back_btn: Button = %EndRunButton
+@onready var back_btn: Button = %SaveAndQuitButton
 
 var enemies: Array = []
 var selected_attacker: Dictionary = {}
@@ -12,6 +14,9 @@ var is_defeat: bool = false
 var is_run_complete: bool = false
 
 func _ready() -> void:
+	if GameState.party.is_empty():
+		GameState.party.append(CharacterData.create_character("knight"))
+
 	if GameState.active_enemies.size() > 0:
 		enemies = GameState.active_enemies
 	else:
@@ -21,74 +26,62 @@ func _ready() -> void:
 
 	attack_btn.pressed.connect(_on_attack_pressed)
 	back_btn.pressed.connect(_on_back_pressed)
-	back_btn.visible = false
 
-	# Auto-select your first living hero for convenience
 	var first_hero = _get_first_alive(GameState.party)
 	if first_hero != null:
 		selected_attacker = first_hero
 
 	_refresh_ui()
 
+
 func _refresh_ui() -> void:
-	# Clear any editor dummy placeholders first
-	for c in player_side.get_children():
-		c.queue_free()
-	for c in enemy_side.get_children():
-		c.queue_free()
+	_populate_side(player_side, GameState.party, true)
+	_populate_side(enemy_side, enemies, false)
 
-	for member in GameState.party:
-		var is_sel: bool = (member == selected_attacker)
-		var is_disabled: bool = (member["hp"] <= 0)
-		var unit_node := _create_unit_node(member, is_sel, is_disabled, _on_player_unit_clicked)
-		player_side.add_child(unit_node)
 
-	for enemy in enemies:
-		var is_disabled: bool = (enemy["hp"] <= 0 or selected_attacker.is_empty())
-		var unit_node := _create_unit_node(enemy, false, is_disabled, _on_enemy_unit_clicked)
-		enemy_side.add_child(unit_node)
+func _populate_side(side_node: Control, units: Array, is_player: bool) -> void:
+	var slots := side_node.get_children()
+	for i in range(slots.size()):
+		var slot: Control = slots[i]
 
-func _create_unit_node(unit: Dictionary, is_selected: bool, is_disabled: bool, on_click: Callable) -> VBoxContainer:
-	var wrapper := VBoxContainer.new()
-	wrapper.alignment = BoxContainer.ALIGNMENT_END
-	wrapper.add_theme_constant_override("separation", 4)
+		# Remember the exact position of the editor placeholder inside this slot
+		var spawn_pos := Vector2.ZERO
+		if slot.get_child_count() > 0:
+			spawn_pos = slot.get_child(0).position
 
-	# 1. Placeholder green HP bar with "current / max" text overlaid
-	var hp_bar := ProgressBar.new()
-	hp_bar.min_value = 0
-	hp_bar.max_value = int(unit.get("max_hp", 100))
-	hp_bar.value = int(unit.get("hp", hp_bar.max_value))
-	hp_bar.show_percentage = false
-	hp_bar.custom_minimum_size = Vector2(120, 22)
+		# Clear editor placeholders or old units inside the slot
+		for child in slot.get_children():
+			child.queue_free()
 
-	var bg_style := StyleBoxFlat.new()
-	bg_style.bg_color = Color(0.18, 0.18, 0.18, 0.9)
-	hp_bar.add_theme_stylebox_override("background", bg_style)
+		# Leave slot empty if there are fewer units than slots
+		if i >= units.size():
+			continue
 
-	var fill_style := StyleBoxFlat.new()
-	fill_style.bg_color = Color(0.22, 0.78, 0.28, 1.0)
-	hp_bar.add_theme_stylebox_override("fill", fill_style)
+		var unit: Dictionary = units[i]
+		var is_selected: bool = is_player and (unit == selected_attacker)
+		var is_disabled: bool = (unit["hp"] <= 0) if is_player else (unit["hp"] <= 0 or selected_attacker.is_empty())
 
-	var hp_label := Label.new()
-	hp_label.text = "%d / %d" % [int(hp_bar.value), int(hp_bar.max_value)]
-	hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hp_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	hp_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hp_bar.add_child(hp_label)
+		var unit_node: Control = BATTLE_UNIT_SCENE.instantiate()
+		unit_node.position = spawn_pos
+		slot.add_child(unit_node)
 
-	wrapper.add_child(hp_bar)
+		var hp_bar: ProgressBar = unit_node.get_node("%HPBar")
+		var hp_label: Label = unit_node.get_node("%HPLabel")
+		var sprite_btn: TextureButton = unit_node.get_node("%SpriteButton")
 
-	# 2. Sprite if available, otherwise fallback to a normal Button
-	var sprite_path: String = unit.get("sprite", "")
-	if sprite_path != "" and ResourceLoader.exists(sprite_path):
-		var sprite_btn := TextureButton.new()
-		sprite_btn.texture_normal = load(sprite_path)
-		sprite_btn.ignore_texture_size = true
-		sprite_btn.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-		sprite_btn.custom_minimum_size = Vector2(160, 160)
+		# 1. Update HP bar and text
+		hp_bar.min_value = 0
+		hp_bar.max_value = int(unit.get("max_hp", 100))
+		hp_bar.value = int(unit.get("hp", hp_bar.max_value))
+		hp_label.text = "%d / %d" % [int(hp_bar.value), int(hp_bar.max_value)]
+
+		# 2. Update sprite texture
+		var sprite_path: String = unit.get("sprite", "")
+		if sprite_path != "" and ResourceLoader.exists(sprite_path):
+			sprite_btn.texture_normal = load(sprite_path)
+
+		# 3. Click handler & visual feedback for selected / unselected / dead
 		sprite_btn.disabled = is_disabled
-
-		# Visual feedback for selected / unselected / dead
 		if unit["hp"] <= 0:
 			sprite_btn.modulate = Color(0.35, 0.35, 0.35, 0.7)
 		elif is_selected:
@@ -96,18 +89,11 @@ func _create_unit_node(unit: Dictionary, is_selected: bool, is_disabled: bool, o
 		else:
 			sprite_btn.modulate = Color(0.8, 0.8, 0.8, 1.0)
 
-		sprite_btn.pressed.connect(on_click.bind(unit))
-		wrapper.add_child(sprite_btn)
-	else:
-		var fallback_btn := Button.new()
-		var unit_name: String = unit.get("name", "Unit")
-		fallback_btn.text = ("> " + unit_name + " <") if is_selected else unit_name
-		fallback_btn.custom_minimum_size = Vector2(120, 64)
-		fallback_btn.disabled = is_disabled
-		fallback_btn.pressed.connect(on_click.bind(unit))
-		wrapper.add_child(fallback_btn)
+		if is_player:
+			sprite_btn.pressed.connect(_on_player_unit_clicked.bind(unit))
+		else:
+			sprite_btn.pressed.connect(_on_enemy_unit_clicked.bind(unit))
 
-	return wrapper
 
 func _on_player_unit_clicked(member: Dictionary) -> void:
 	selected_attacker = member
@@ -170,9 +156,10 @@ func _on_victory() -> void:
 			back_btn.text = "Next Stage"
 			is_run_complete = false
 		else:
-			battle_log.text = "VICTORY! You survived all %d stages of Don't Die on the Road!" % GameState.max_stages
-			back_btn.text = "Return to Menu"
-			is_run_complete = true
+			GameState.active_enemies.clear()
+			GameState.delete_save()
+			get_tree().change_scene_to_file("res://scenes/victory_screen.tscn")
+			return
 	else:
 		battle_log.text = "Victory! Earned %d gold (Total: %d)." % [total_gold, GameState.gold]
 		back_btn.text = "Back to Map"
@@ -181,20 +168,15 @@ func _on_victory() -> void:
 	attack_btn.visible = false
 	back_btn.visible = true
 	is_defeat = false
-	
+
 	GameState.active_enemies.clear()
 	GameState.save_run("res://scenes/map_screen.tscn")
 	_refresh_ui()
 
 func _on_defeat() -> void:
-	battle_log.text = "Defeat! Your party fell."
-	attack_btn.visible = false
-	back_btn.text = "Return to Menu"
-	back_btn.visible = true
-	is_defeat = true
-	is_run_complete = false
 	GameState.active_enemies.clear()
-	_refresh_ui()
+	GameState.delete_save()
+	get_tree().change_scene_to_file("res://scenes/defeat_screen.tscn")
 
 func _get_first_alive(unit_list: Array):
 	for u in unit_list:

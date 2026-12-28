@@ -1,13 +1,14 @@
 extends Node
 
 const DIFFICULTY_CONFIG := {
-	"easy":   { "label": "Easy",   "max_stages": 3, "base_mult": 1.0, "stage_growth": 0.15 },
+	"easy":   { "label": "Easy",   "max_stages": 1, "base_mult": 1.0, "stage_growth": 0.15 },
 	"medium": { "label": "Medium", "max_stages": 5, "base_mult": 1.2, "stage_growth": 0.20 },
 	"hard":   { "label": "Hard",   "max_stages": 8, "base_mult": 1.4, "stage_growth": 0.25 },
 }
 
 const SAVE_PATH := "user://save_run.json"
 const MAX_CONTINUES := 10
+const MAX_PARTY_SIZE := 5
 
 var difficulty: String = "medium"
 var current_stage: int = 1

@@ -4,16 +4,15 @@ extends Control
 @onready var choices_container: HBoxContainer = %ChoicesContainer
 @onready var skip_btn: Button = %SkipButton
 
-const MAX_PARTY_SIZE: int = 6
-
 func _ready() -> void:
 	for c in choices_container.get_children():
 		c.queue_free()
-		
+
 	skip_btn.pressed.connect(_on_back_to_map)
 
-	if GameState.party.size() >= MAX_PARTY_SIZE:
-		title_label.text = "Party Full! (%d/%d)" % [GameState.party.size(), MAX_PARTY_SIZE]
+	if GameState.party.size() >= GameState.MAX_PARTY_SIZE:
+		title_label.text = "Party Full (%d/%d)!" % [GameState.party.size(), GameState.MAX_PARTY_SIZE]
+		skip_btn.text = "Back to Map"
 		return
 
 	_generate_choices()
@@ -21,7 +20,7 @@ func _ready() -> void:
 func _generate_choices() -> void:
 	for c in choices_container.get_children():
 		c.queue_free()
-		
+
 	var pool: Array = ["knight", "mage", "rogue"] # Add more classes here as you expand CharacterData
 	var offers: Array = []
 
@@ -39,6 +38,9 @@ func _generate_choices() -> void:
 		choices_container.add_child(btn)
 
 func _on_hero_recruited(hero: Dictionary) -> void:
+	if GameState.party.size() >= GameState.MAX_PARTY_SIZE:
+		_on_back_to_map()
+		return
 	GameState.party.append(hero)
 	print("Recruited ", hero["name"], "! Party size: ", GameState.party.size())
 	_on_back_to_map()
